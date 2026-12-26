@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}UniGreen{% endblock %} — UniGreen</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/dashboard" class="logo">🌱 UniGreen</a>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      {% if user.role.value == "admin" %}
+        <a href="/admin/entries">Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
+        <a href="/admin/bins">Bins</a>
+        <a href="/admin/reports">Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>
+      {% else %}
+        <a href="/log">Log Bottles</a>
+        <a href="/history">Points History</a>
+        <a href="/guide">Recycling Guide</a>
+        <a href="/report-bin">Report Bin</a>
+      {% endif %}
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

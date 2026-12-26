@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Recycling Guide{% endblock %}
+{% block content %}
+<h1>Recycling guide</h1>
+<p class="lead">Pick what you want to throw away to see which bin it goes in.</p>
+
+<div class="choice-grid">
+  {% for key, g in guide.items() %}
+    <a href="/guide?c={{ key }}" class="choice {% if selected == key %}choice-on{% endif %}">{{ g.name }}</a>
+  {% endfor %}
+</div>
+
+{% if selected %}
+  {% set g = guide[selected] %}
+  <div class="card">
+    <h2>{{ g.name }}</h2>
+    <p>Use the <strong>{{ g.bin }}</strong> bin.</p>
+    <ul class="tips">
+      {% for t in g.tips %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block title %}Bin Reports{% endblock %}
+{% block content %}
+<h1>Bin reports</h1>
+
+{% if done == "pickup" %}<p class="alert alert-ok">Pickup requested. Mark the report resolved once the bin is emptied.</p>{% endif %}
+{% if done == "maintenance" %}<p class="alert alert-ok">Bin marked under maintenance. Mark the report resolved once it is repaired.</p>{% endif %}
+{% if done == "resolve" %}<p class="alert alert-ok">Report resolved and bin set back to active.</p>{% endif %}
+{% if done == "already" %}<p class="alert alert-info">That report is already resolved.</p>{% endif %}
+
+{% if not open_reports %}
+  <p class="card empty">No open reports.</p>
+{% endif %}
+
+{% for r in open_reports %}
+  <div class="card report">
+    <div class="report-head">
+      <strong>{{ r.bin.bin_code }}</strong> · {{ r.bin.location }}
+      <span class="badge badge-{{ r.issue }}">{{ r.issue }}</span>
+      <span class="badge badge-bin-{{ r.bin.status }}">bin: {{ r.bin.status }}</span>
+    </div>
+    <p>{{ r.description or "No details given." }}</p>
+    <p class="hint">Reported by {{ r.user.full_name }} on {{ r.reported_at.strftime("%d %b %Y, %H:%M") }}</p>
+    <div class="actions">
+      {% if r.issue == "full" %}
+        <form method="post" action="/admin/reports/{{ r.id }}/pickup" class="inline">
+          <input name="partner_name" value="{{ partner }}" aria-label="Recycling partner" maxlength="100">
+          <button class="btn btn-small btn-secondary">Request pickup</button>
+        </form>
+      {% elif r.issue == "damaged" and r.bin.status != "maintenance" %}
+        <form method="post" action="/admin/reports/{{ r.id }}/maintenance" class="inline">
+          <button class="btn btn-small btn-secondary">Mark under maintenance</button>
+        </form>
+      {% endif %}
+      <form method="post" action="/admin/reports/{{ r.id }}/resolve" class="inline">
+        <button class="btn btn-small btn-primary">Mark resolved</button>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+
+{% if resolved %}
+<h2>Recently resolved</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Bin</th><th>Issue</th><th>Resolved</th></tr></thead>
+  <tbody>
+  {% for r in resolved %}
+    <tr><td>{{ r.bin.bin_code }}</td><td>{{ r.issue }}</td><td>{{ r.resolved_at.strftime("%d %b %Y, %H:%M") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

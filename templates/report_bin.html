@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Report Bin{% endblock %}
+{% block content %}
+<h1>Report a bin</h1>
+<p class="lead">Found a bin that is full, damaged or in the wrong place? Tell us and an admin will sort it out.</p>
+
+{% if done == "1" %}<p class="alert alert-ok">Thanks! Your report has been sent to the admins.</p>{% endif %}
+{% if done == "already" %}<p class="alert alert-info">This bin has already been reported. An admin is on it.</p>{% endif %}
+{% if error %}<p class="alert alert-error">{{ error }}</p>{% endif %}
+
+<form class="card form" method="post" action="/report-bin">
+  <label for="bin_id">Bin</label>
+  <select id="bin_id" name="bin_id" required>
+    <option value="">Choose the bin</option>
+    {% for b in bins %}
+      <option value="{{ b.id }}" {% if form.bin_id == b.id %}selected{% endif %}>{{ b.bin_code }} · {{ b.location }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="issue">What is wrong?</label>
+  <select id="issue" name="issue" required>
+    {% for i in issues %}
+      <option value="{{ i }}" {% if form.issue == i %}selected{% endif %}>{{ i|capitalize }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="description">Details <span class="hint">(optional, up to 255 characters)</span></label>
+  <textarea id="description" name="description" maxlength="255" rows="3">{{ form.description or "" }}</textarea>
+
+  <button type="submit" class="btn btn-primary">Send report</button>
+</form>
+{% endblock %}

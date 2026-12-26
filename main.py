@@ -1,8 +1,8 @@
 from fastapi import FastAPI, Request, Depends, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
+import os
 
 from database import Base, engine, get_db
 from models import User, UserRole
@@ -10,29 +10,21 @@ from auth import (
     hash_password,
     verify_password,
     create_access_token,
-    decode_access_token,
 )
+from deps import templates, COOKIE_NAME, get_current_user, render
+from routers import recycling, bins
 
 # Create the database tables if they don't exist yet.
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="UniGreen")
 
+os.makedirs("static/uploads", exist_ok=True)   # photo proofs are saved here
 app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
 
-COOKIE_NAME = "unigreen_session"
-
-
-def get_current_user(request: Request, db: Session = Depends(get_db)) -> User | None:
-    """Look at the session cookie and return the logged-in user, or None."""
-    token = request.cookies.get(COOKIE_NAME)
-    if not token:
-        return None
-    payload = decode_access_token(token)
-    if not payload:
-        return None
-    return db.query(User).filter(User.id == int(payload["sub"])).first()
+# Feature pages, each in its own file under routers/
+app.include_router(recycling.router)   # Log Bottles, Points History, Guide, Verify Entries (Fizza)
+app.include_router(bins.router)        # Report Bin, Manage Bins, Bin Reports (Fizza)
 
 
 # --- Public pages ---
@@ -127,5 +119,5 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
     user = get_current_user(request, db)
     if not user:
         return RedirectResponse(url="/login")
-    return templates.TemplateResponse(request, "dashboard.html", {"user": user})
+    return render(request, "dashboard.html", user, db)
 
