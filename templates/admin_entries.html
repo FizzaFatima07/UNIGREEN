@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Verify Entries{% endblock %}
+{% block content %}
+<h1>Verify recycling entries</h1>
+
+{% if done == "verify" %}<p class="alert alert-ok">Entry verified and points added.</p>{% endif %}
+{% if done == "reject" %}<p class="alert alert-info">Entry rejected. No points given.</p>{% endif %}
+{% if done == "already" %}<p class="alert alert-info">That entry was already decided.</p>{% endif %}
+
+{% if not rows %}
+  <p class="card empty">No entries waiting. All caught up.</p>
+{% else %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Logged</th><th>Student</th><th>Bin</th><th>Item</th><th>Qty</th><th>Photo</th><th>Points if verified</th><th></th></tr></thead>
+  <tbody>
+  {% for e, (pts, event) in rows %}
+    <tr>
+      <td>{{ e.logged_at.strftime("%d %b, %H:%M") }}</td>
+      <td>{{ e.user.full_name }}</td>
+      <td>{{ e.bin.bin_code }}</td>
+      <td>{{ items[e.item_type] }}</td>
+      <td>{{ e.quantity }}</td>
+      <td>{% if e.photo_proof %}<a href="/static/{{ e.photo_proof }}" target="_blank" rel="noopener">View</a>{% else %}–{% endif %}</td>
+      <td>{{ pts }}{% if event %} <span class="hint">({{ event.title }} x{{ event.bonus_multiplier }})</span>{% endif %}</td>
+      <td class="actions">
+        <form method="post" action="/admin/entries/{{ e.id }}/verify"><button class="btn btn-small btn-primary">Verify</button></form>
+        <form method="post" action="/admin/entries/{{ e.id }}/reject"><button class="btn btn-small btn-secondary">Reject</button></form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if recent %}
+<h2>Recently decided</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Student</th><th>Item</th><th>Qty</th><th>Status</th><th>Points</th></tr></thead>
+  <tbody>
+  {% for e in recent %}
+    <tr><td>{{ e.user.full_name }}</td><td>{{ items[e.item_type] }}</td><td>{{ e.quantity }}</td>
+        <td><span class="badge badge-{{ e.status }}">{{ e.status }}</span></td><td>{{ e.points_awarded }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}Manage Bins{% endblock %}
+{% block content %}
+<h1>Manage bins</h1>
+
+{% if done == "added" %}<p class="alert alert-ok">Bin added.</p>{% endif %}
+{% if done == "status" %}<p class="alert alert-ok">Bin status updated.</p>{% endif %}
+{% if error %}<p class="alert alert-error">{{ error }}</p>{% endif %}
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Code</th><th>Location</th><th>Type</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for b in bins %}
+    <tr>
+      <td>{{ b.bin_code }}</td>
+      <td>{{ b.location }}</td>
+      <td>{{ b.bin_type }}</td>
+      <td>
+        <form method="post" action="/admin/bins/{{ b.id }}/status" class="inline">
+          <select name="status" aria-label="Status of {{ b.bin_code }}" onchange="this.form.submit()">
+            {% for s in statuses %}<option value="{{ s }}" {% if b.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+          <noscript><button class="btn btn-small btn-secondary">Save</button></noscript>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Add a bin</h2>
+<form class="card form" method="post" action="/admin/bins">
+  <label for="bin_code">Bin code</label>
+  <input id="bin_code" name="bin_code" maxlength="20" placeholder="UG-B11" required value="{{ form.bin_code or '' }}">
+  <label for="location">Location</label>
+  <input id="location" name="location" maxlength="150" placeholder="Main Library, second floor" required value="{{ form.location or '' }}">
+  <label for="bin_type">Type</label>
+  <select id="bin_type" name="bin_type">
+    {% for t in types %}<option value="{{ t }}" {% if form.bin_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary">Add bin</button>
+</form>
+{% endblock %}

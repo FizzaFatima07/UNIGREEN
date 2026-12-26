@@ -32,6 +32,7 @@ body {
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
 .navbar nav a {
