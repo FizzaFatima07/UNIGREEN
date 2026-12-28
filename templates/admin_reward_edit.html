@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block title %}Edit Reward{% endblock %}
+{% block content %}
+<h1>Edit reward</h1>
+{% if error %}<p class="alert alert-error">{{ error }}</p>{% endif %}
+{% set action = "/admin/rewards/" ~ reward.id ~ "/edit" %}{% set button = "Save changes" %}
+{% include "_reward_form.html" %}
+<p><a href="/admin/rewards">← Back to all rewards</a></p>
+{% endblock %}

@@ -12,7 +12,7 @@ from auth import (
     create_access_token,
 )
 from deps import templates, COOKIE_NAME, get_current_user, render
-from routers import recycling, bins
+from routers import recycling, bins, rewards
 
 # Create the database tables if they don't exist yet.
 Base.metadata.create_all(bind=engine)
@@ -25,13 +25,15 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Feature pages, each in its own file under routers/
 app.include_router(recycling.router)   # Log Bottles, Points History, Guide, Verify Entries (Fizza)
 app.include_router(bins.router)        # Report Bin, Manage Bins, Bin Reports (Fizza)
+app.include_router(rewards.router)     # Rewards, Coupons, Confirm Coupons, Leaderboard (Charisma)
 
 
 # --- Public pages ---
 
 @app.get("/", response_class=HTMLResponse)
-def welcome(request: Request):
-    return templates.TemplateResponse(request, "welcome.html", {"title": "UniGreen"})
+def welcome(request: Request, db: Session = Depends(get_db)):
+    return templates.TemplateResponse(request, "welcome.html",
+                                      {"title": "UniGreen", **rewards.welcome_data(db)})
 
 
 # --- Signup ---
@@ -119,5 +121,5 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
     user = get_current_user(request, db)
     if not user:
         return RedirectResponse(url="/login")
-    return render(request, "dashboard.html", user, db)
+    return render(request, "dashboard.html", user, db, **rewards.dashboard_data(user, db))
 

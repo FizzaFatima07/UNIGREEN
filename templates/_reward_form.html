@@ -1,0 +1,17 @@
+<form class="card form" method="post" action="{{ action }}">
+  <label for="title">Reward</label>
+  <input id="title" name="title" maxlength="120" placeholder="Free tea" required value="{{ form.title or '' }}">
+  <label for="cafe_name">Café</label>
+  <input id="cafe_name" name="cafe_name" maxlength="100" placeholder="Main Cafeteria" required value="{{ form.cafe_name or '' }}">
+  <div class="two-col">
+    <div>
+      <label for="points_cost">Cost (Green Points)</label>
+      <input id="points_cost" name="points_cost" type="number" min="1" required value="{{ form.points_cost or '' }}">
+    </div>
+    <div>
+      <label for="stock">Stock</label>
+      <input id="stock" name="stock" type="number" min="0" required value="{{ form.stock if form.stock is not none else '' }}">
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">{{ button }}</button>
+</form>

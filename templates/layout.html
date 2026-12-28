@@ -4,28 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}UniGreen{% endblock %} — UniGreen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/theme.css">
 </head>
-<body>
+{% from "_icons.html" import icon %}
+{# on("/log") marks the menu link of the page you are on, so it glows #}
+{% set path = request.url.path %}
+{% macro on(prefix, also="") -%}
+  {% if path == prefix or path.startswith(prefix ~ "/") or (also and path.startswith(also)) %} class="on" aria-current="page"{% endif %}
+{%- endmacro %}
+<body class="app-body">
 
-  <header class="navbar">
-    <a href="/dashboard" class="logo">🌱 UniGreen</a>
-    <nav>
-      <a href="/dashboard">Dashboard</a>
+  <aside class="sidebar">
+    <a href="/dashboard" class="logo"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
+    <nav aria-label="Main menu">
+      <a href="/dashboard"{{ on("/dashboard") }}>{{ icon("home") }}Home</a>
       {% if user.role.value == "admin" %}
-        <a href="/admin/entries">Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
-        <a href="/admin/bins">Bins</a>
-        <a href="/admin/reports">Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>
+        <a href="/admin/entries"{{ on("/admin/entries") }}>{{ icon("check") }}Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
+        <a href="/admin/bins"{{ on("/admin/bins") }}>{{ icon("bin") }}Bins</a>
+        <a href="/admin/reports"{{ on("/admin/reports") }}>{{ icon("alert") }}Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>
+        <a href="/admin/rewards"{{ on("/admin/rewards") }}>{{ icon("gift") }}Rewards</a>
+        <a href="/admin/coupons"{{ on("/admin/coupons") }}>{{ icon("ticket") }}Confirm Coupons</a>
+        <a href="/leaderboard"{{ on("/leaderboard") }}>{{ icon("trophy") }}Leaderboard</a>
       {% else %}
-        <a href="/log">Log Bottles</a>
-        <a href="/history">Points History</a>
-        <a href="/guide">Recycling Guide</a>
-        <a href="/report-bin">Report Bin</a>
+        <a href="/log"{{ on("/log") }}>{{ icon("upload") }}Log recycling</a>
+        <a href="/rewards"{{ on("/rewards", "/coupons") }}>{{ icon("gift") }}Rewards</a>
+        <a href="/leaderboard"{{ on("/leaderboard") }}>{{ icon("trophy") }}Leaderboard</a>
+        <a href="/history"{{ on("/history") }}>{{ icon("clock") }}History</a>
+        <a href="/report-bin"{{ on("/report-bin") }}>{{ icon("alert") }}Report a bin</a>
+        <a href="/guide"{{ on("/guide") }}>{{ icon("book") }}Recycling guide</a>
       {% endif %}
-      <a href="/logout">Log Out</a>
     </nav>
-  </header>
+    <a href="/logout" class="logout" aria-label="Log out">{{ icon("logout") }}Log out</a>
+  </aside>
 
   <main class="page">
     {% block content %}{% endblock %}

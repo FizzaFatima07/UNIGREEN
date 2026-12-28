@@ -1,0 +1,51 @@
+{# Intro animation from Figma (Desktop/Phone 1–6): splash → Kiko → 4 story screens → welcome page.
+   Plays once per visit; "Skip" or a click jumps to the welcome page. Add ?intro=1 to the URL to see it again. #}
+<div id="intro" class="intro" aria-label="UniGreen intro" role="dialog">
+  <a href="#" class="intro-logo logo"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
+  <button type="button" class="intro-skip" id="intro-skip">Skip →</button>
+
+  <section class="scene s-splash is-on">
+    <div class="glow"></div>
+    <img class="splash-leaf" src="/static/img/leaf.png" alt="">
+    <h1 class="splash-name">UniGreen</h1>
+    <p class="splash-tag">Recycle · Earn · Grow</p>
+  </section>
+
+  <section class="scene s-kiko">
+    <div class="glow"></div>
+    <img class="kiko-big" src="/static/img/kiko.png" alt="Kiko the panda">
+    <p class="bubble kiko-bubble"><b>Hi! I'm Kiko 👋</b><span>Your green guide at UET Lahore</span></p>
+  </section>
+
+  <section class="scene s-story s1">
+    <img class="st-main" src="/static/img/bag.png" alt="">
+    <img class="st-kiko corner" src="/static/img/kiko.png" alt="">
+    <h2>Every bottle has a story…</h2>
+  </section>
+
+  <section class="scene s-story s2">
+    <img class="st-side left" src="/static/img/bag.png" alt="">
+    <div class="photo-card" aria-hidden="true"><span class="cam">📷</span><span class="shot"><img src="/static/img/bag.png" alt=""></span><b>Photo proof · BIN UG-B03</b></div>
+    <img class="st-side right" src="/static/img/kiko.png" alt="">
+    <h2>Drop it in a UniGreen bin and log it with a photo 📸</h2>
+  </section>
+
+  <section class="scene s-story s3">
+    <img class="st-side left" src="/static/img/kiko.png" alt="">
+    <div class="earn-big">+30<small>Green Points</small></div>
+    <img class="st-side right small" src="/static/img/seed.png" alt="">
+    <h2>Earn Green Points! ⭐</h2>
+  </section>
+
+  <section class="scene s-story s4">
+    <img class="st-side left small" src="/static/img/seed.png" alt="">
+    <img class="st-main" src="/static/img/sprout.png" alt="">
+    <img class="st-side right" src="/static/img/kiko.png" alt="">
+    <span class="earn-mini">+30<small>Green Points</small></span>
+    <h2>Spend them on chai &amp; snacks… and help UET grow 🌱</h2>
+  </section>
+
+  <div class="intro-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="intro-bar" aria-hidden="true"><span id="intro-bar"></span></div>
+</div>
+<script src="/static/intro.js"></script>

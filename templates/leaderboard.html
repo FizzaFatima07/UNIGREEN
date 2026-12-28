@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<h1>Leaderboard</h1>
+<p class="lead">Students ranked by the Green Points they earned from verified recycling.</p>
+
+{% if not ranking %}
+  <p class="card empty">No points yet. Be the first on the board: <a href="/log">log your recycling</a>.</p>
+{% else %}
+  <div class="podium">
+    {% for p in podium %}
+      <div class="podium-step podium-{{ loop.index }}{% if p.user.id == user.id %} is-me{% endif %}">
+        <span class="medal">{{ ["🥇","🥈","🥉"][p.rank - 1] }}</span>
+        <p class="podium-name">{{ p.user.full_name }}</p>
+        <p class="podium-points">{{ p.points }} <span>pts</span></p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if user.role.value == "student" %}
+    <p class="my-rank">
+      {% if me %}You are <strong>#{{ me.rank }}</strong> with <strong>{{ me.points }}</strong> Green Points earned.
+      {% else %}You're not on the board yet. <a href="/log">Log your recycling</a> to join.{% endif %}
+    </p>
+  {% endif %}
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Rank</th><th>Student</th><th>Green Points earned</th></tr></thead>
+    <tbody>
+    {% for r in ranking %}
+      <tr {% if r.user.id == user.id %}class="row-me"{% endif %}>
+        <td>#{{ r.rank }}</td>
+        <td>{{ r.user.full_name }}{% if r.user.id == user.id %} <span class="hint">(you)</span>{% endif %}</td>
+        <td>{{ r.points }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endif %}
+{% endblock %}
