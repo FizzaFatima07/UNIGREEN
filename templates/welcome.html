@@ -112,6 +112,34 @@
     <div class="office-contact"><b>Found a full or broken bin?</b><span>Log in and use <a href="/report-bin">Report a bin</a>. The Green Office will sort it out.</span></div>
   </section>
 
+  <script>
+    // Nav links (Figma component): the section you are looking at glows in the menu
+    (function () {
+      var links = document.querySelectorAll(".w-nav nav a");
+      var nav = document.querySelector(".w-nav");
+      function light(id) {
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("on", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) light(e.target.id); });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        ["how", "rewards", "leaderboard", "green-office"].forEach(function (id) {
+          var el = document.getElementById(id); if (el) io.observe(el);
+        });
+      }
+      // back at the top: nothing glows; after scrolling the menu gets a dark glass background
+      window.addEventListener("scroll", function () {
+        nav.classList.toggle("is-stuck", window.scrollY > 40);
+        if (window.scrollY < 300) light("");
+      }, { passive: true });
+    })();
+  </script>
+
   <footer class="w-foot">🌱 UniGreen · Smart Campus Recycling · UET Lahore · Software Engineering project 2026</footer>
 </body>
 </html>
