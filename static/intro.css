@@ -7,12 +7,12 @@ body.intro-open { overflow: hidden; }
 }
 .intro.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
 .intro-logo { position: absolute; top: 40px; left: 80px; z-index: 3; opacity: 0; transition: opacity 0.5s; }
-.intro:has(.s-pando.is-on) .intro-logo, .intro.in-story .intro-logo { opacity: 1; }
+.intro:has(.s-kiko.is-on) .intro-logo, .intro.in-story .intro-logo { opacity: 1; }
 .intro-skip {
   position: absolute; top: 46px; right: 80px; z-index: 3; border: 0; background: none; cursor: pointer;
   color: #c9d6c2; font: 600 0.95rem "DM Sans", sans-serif; opacity: 0; transition: opacity 0.5s;
 }
-.intro.in-story .intro-skip, .intro:has(.s-pando.is-on) .intro-skip { opacity: 1; }
+.intro.in-story .intro-skip, .intro:has(.s-kiko.is-on) .intro-skip { opacity: 1; }
 .intro-skip:hover, .intro-skip:focus-visible { color: #f1e9d8; }
 
 /* each scene fills the screen and fades/slides in, like Smart Animate */
@@ -42,11 +42,11 @@ body.intro-open { overflow: hidden; }
 .s-splash.is-on .splash-tag { animation: rise 0.7s 0.45s both; }
 .s-story .st-main, .s-story .st-side, .photo-card, .earn-big { animation-delay: 0.3s; }
 
-/* 2 · Pando says hi */
-.pando-big { position: relative; width: 340px; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35)); }
-.s-pando.is-on .pando-big { animation: pop 0.9s cubic-bezier(.2, 1.4, .4, 1) both, wave 2.2s 0.9s ease-in-out infinite; }
-.pando-bubble { top: calc(50% - 170px); left: calc(50% + 180px); }
-.s-pando.is-on .pando-bubble { animation: rise 0.6s 0.6s both; }
+/* 2 · Kiko says hi */
+.kiko-big { position: relative; width: 340px; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35)); }
+.s-kiko.is-on .kiko-big { animation: pop 0.9s cubic-bezier(.2, 1.4, .4, 1) both, wave 2.2s 0.9s ease-in-out infinite; }
+.kiko-bubble { top: calc(50% - 170px); left: calc(50% + 180px); }
+.s-kiko.is-on .kiko-bubble { animation: rise 0.6s 0.6s both; }
 
 /* 3–6 · story screens */
 .s-story { padding-bottom: 60px; }
@@ -63,8 +63,8 @@ body.intro-open { overflow: hidden; }
 .st-side.small { width: 150px; top: calc(50% - 150px); }
 .s-story.is-on .st-side.left { animation: in-left 0.7s 0.15s both; }
 .s-story.is-on .st-side.right { animation: in-right 0.7s 0.15s both; }
-.st-pando.corner { position: absolute; right: 110px; bottom: 60px; width: 160px; }
-.s-story.is-on .st-pando.corner { animation: in-right 0.7s 0.4s both, wave 2.2s 1.1s ease-in-out infinite; }
+.st-kiko.corner { position: absolute; right: 110px; bottom: 60px; width: 160px; }
+.s-story.is-on .st-kiko.corner { animation: in-right 0.7s 0.4s both, wave 2.2s 1.1s ease-in-out infinite; }
 
 .photo-card {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 240px; padding: 18px;
@@ -112,15 +112,15 @@ body.intro-open { overflow: hidden; }
   .intro-skip { right: 22px; top: 26px; }
   .scene .glow { width: 380px; height: 380px; }
   .splash-name { font-size: 2.8rem; }
-  .pando-big { width: 230px; }
-  .pando-bubble { top: calc(50% - 190px); left: auto; right: 16px; }
+  .kiko-big { width: 230px; }
+  .kiko-bubble { top: calc(50% - 190px); left: auto; right: 16px; }
   .scene h2 { font-size: 1.8rem; margin-top: 22px; }
   .s-story .st-main { width: 220px; }
   .st-side { width: 120px; top: calc(50% - 250px); }
   .st-side.left { left: 14px; }
   .st-side.right { right: 14px; }
   .st-side.small { width: 90px; top: calc(50% - 230px); }
-  .st-pando.corner { right: 18px; bottom: 80px; width: 100px; }
+  .st-kiko.corner { right: 18px; bottom: 80px; width: 100px; }
   .photo-card { width: 190px; }
   .earn-big { width: 200px; height: 200px; font-size: 3.4rem; }
   .earn-mini { top: 76px; right: 20px; width: 84px; height: 84px; font-size: 1.5rem; }

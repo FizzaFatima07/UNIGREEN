@@ -1,6 +1,6 @@
 /* UniGreen theme by Charisma, made from the Figma file "UniGreen Screens".
    Dark forest background, see-through "glass" cards, glowing green buttons,
-   Pando, the Green Point coin and a sidebar menu.
+   Kiko, the Green Point coin and a sidebar menu.
    It sits on top of style.css + app.css and re-colours their parts too. */
 
 :root {
@@ -232,13 +232,13 @@ html { background: var(--night, #0b160f); }
 .auth-page { display: grid; grid-template-columns: minmax(0, 49%) 1fr; min-height: 100vh; }
 .auth-art { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 80px 64px; }
 .auth-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
-.auth-art::after {   /* soft glow behind Pando */
+.auth-art::after {   /* soft glow behind Kiko */
   content: ""; position: absolute; left: 10%; top: 22%; width: 70%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(200, 240, 176, 0.35), transparent 65%); pointer-events: none;
 }
 .auth-logo, .auth-scene, .auth-tagline { position: relative; z-index: 1; }
 .auth-scene { flex: 1; display: grid; place-items: center; min-height: 380px; }
-.auth-pando { width: min(280px, 60%); filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
+.auth-kiko { width: min(280px, 60%); filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.25)); }
 .auth-seed { position: absolute; left: 0; bottom: 6%; width: 90px; }
 .auth-sprout { position: absolute; right: 4%; bottom: 4%; width: 110px; }
 .auth-scene .bubble { top: 6%; left: 58%; }
@@ -295,7 +295,7 @@ html { background: var(--night, #0b160f); }
   background: rgba(200, 240, 176, 0.15); color: var(--mint); font-weight: 700; font-size: 0.8rem;
 }
 .w-art { min-height: 520px; }
-.w-pando { position: absolute; left: 22%; top: 8%; width: 300px; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.3)); }
+.w-kiko { position: absolute; left: 22%; top: 8%; width: 300px; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.3)); }
 .w-leaf { position: absolute; right: 2%; top: -2%; width: 120px; transform: rotate(18deg); }
 .w-seed { position: absolute; left: 6%; bottom: 14%; width: 90px; }
 .w-sprout { position: absolute; right: 8%; bottom: 6%; width: 120px; }
@@ -378,7 +378,7 @@ html { background: var(--night, #0b160f); }
   box-shadow: 0 20px 50px rgba(102, 191, 102, 0.2);
 }
 .coupon h1 { font-family: var(--font-head); color: var(--cream); font-size: 1.6rem; margin: 6px 0 14px; }
-.coupon-koko { width: 120px; }
+.coupon-kiko { width: 120px; }
 .coupon-code {
   font: 700 2.3rem Consolas, "Courier New", monospace; letter-spacing: 0.12em; color: var(--mint);
   background: rgba(0, 0, 0, 0.25); border-radius: 16px; padding: 0.7rem 0.5rem; margin-bottom: 0.9rem;
@@ -431,7 +431,7 @@ table.sum .sum-total td { border-bottom: 0; color: var(--mint); font-size: 1.05r
   .w-wave { width: 100%; height: 42%; top: auto; bottom: 0; opacity: 0.85; }
   .w-copy { padding-bottom: 20px; }
   .w-art { min-height: 400px; }
-  .w-pando { left: 50%; transform: translateX(-50%); width: 230px; top: 6%; }
+  .w-kiko { left: 50%; transform: translateX(-50%); width: 230px; top: 6%; }
   .w-art .bubble { left: auto; right: 0; top: 0; }
   .steps-grid, .w-rewards, .office-grid { grid-template-columns: 1fr 1fr; }
   .w-board { grid-template-columns: 1fr; }
@@ -440,7 +440,7 @@ table.sum .sum-total td { border-bottom: 0; color: var(--mint); font-size: 1.05r
   .auth-page { grid-template-columns: 1fr; }
   .auth-art { padding: 22px 22px 26px; min-height: 0; }
   .auth-scene { min-height: 230px; margin-top: 8px; }
-  .auth-pando { width: 150px; }
+  .auth-kiko { width: 150px; }
   .auth-seed { width: 60px; bottom: 0; }
   .auth-sprout { width: 70px; bottom: 0; }
   .auth-scene .bubble { display: none; }
