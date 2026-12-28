@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+  <h1>Admin Dashboard</h1>
+  {% set biggest = [stats.values()|max, 1]|max %}
+  {% for label, value in stats.items() %}
+    <p style="margin: 16px 0 4px">{{ label }}: <strong>{{ value }}</strong></p>
+    <div style="height: 14px; width: {{ value / biggest * 100 }}%; background: #9fd18b; border-radius: 7px"></div>
+  {% endfor %}
+{% endblock %}
