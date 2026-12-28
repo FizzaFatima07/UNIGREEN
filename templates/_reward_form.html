@@ -3,15 +3,15 @@
   <input id="title" name="title" maxlength="120" placeholder="Free tea" required value="{{ form.title or '' }}">
   <label for="cafe_name">Café</label>
   <input id="cafe_name" name="cafe_name" maxlength="100" placeholder="Main Cafeteria" required value="{{ form.cafe_name or '' }}">
-  <div class="two-col">
-    <div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px">
+    <div style="min-width: 0; display: flex; flex-direction: column">
       <label for="points_cost">Cost (Green Points)</label>
-      <input id="points_cost" name="points_cost" type="number" min="1" required value="{{ form.points_cost or '' }}">
+      <input id="points_cost" name="points_cost" type="number" min="1" required value="{{ form.points_cost or '' }}" style="width: 100%; min-width: 0; box-sizing: border-box">
     </div>
-    <div>
+    <div style="min-width: 0; display: flex; flex-direction: column">
       <label for="stock">Stock</label>
-      <input id="stock" name="stock" type="number" min="0" required value="{{ form.stock if form.stock is not none else '' }}">
+      <input id="stock" name="stock" type="number" min="0" required value="{{ form.stock if form.stock is not none else '' }}" style="width: 100%; min-width: 0; box-sizing: border-box">
     </div>
   </div>
-  <button type="submit" class="btn btn-primary">{{ button }}</button>
+  <button type="submit" class="btn btn-primary" style="margin-top: 26px; align-self: flex-start">{{ button }}</button>
 </form>

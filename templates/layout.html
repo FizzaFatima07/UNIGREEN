@@ -23,9 +23,12 @@
     <a href="/dashboard" class="logo"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
     <nav aria-label="Main menu">
       <a href="/dashboard"{{ on("/dashboard") }}>{{ icon("home") }}Home</a>
+      <a href="/map"{{ on("/map") }}>{{ icon("bin") }}Bin Map</a>
       {% if user.role.value == "admin" %}
         <a href="/admin"{% if path == "/admin" %} class="on" aria-current="page"{% endif %}>{{ icon("home") }}Admin Dashboard</a>
         <a href="/admin/users"{{ on("/admin/users") }}>{{ icon("check") }}Users</a>
+        <a href="/admin/events"{{ on("/admin/events") }}>{{ icon("gift") }}Green Events</a>
+        <a href="/admin/pickups"{{ on("/admin/pickups") }}>{{ icon("bin") }}Pickups</a>
         <a href="/admin/entries"{{ on("/admin/entries") }}>{{ icon("check") }}Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
         <a href="/admin/bins"{{ on("/admin/bins") }}>{{ icon("bin") }}Bins</a>
         <a href="/admin/reports"{{ on("/admin/reports") }}>{{ icon("alert") }}Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>

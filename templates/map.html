@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Bin Map{% endblock %}
+{% block content %}
+  <h1>Bin Map</h1>
+  <div class="reward-grid">
+    {% for location, bins in places.items() %}
+      <div class="reward-card">
+        <h3>{{ location }}</h3>
+        {% for b in bins %}
+          <p>{{ b.bin_code }} ({{ b.bin_type }})
+            <span class="badge badge-bin-{{ b.status }}">{{ b.status }}</span></p>
+        {% endfor %}
+        <a href="https://www.google.com/maps/search/?api=1&query={{ (location ~ ', UET Lahore')|urlencode }}"
+           target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    {% else %}
+      <p>No bins added yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

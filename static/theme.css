@@ -490,3 +490,23 @@ table.sum .sum-total td { border-bottom: 0; color: var(--mint); font-size: 1.05r
 @media (prefers-reduced-motion: reduce) {
   .btn-glow, .cta { transition: none; }
 }
+
+/* Keep the reward form fields inside the card */
+.two-col {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 14px;
+}
+
+.two-col > div {
+  min-width: 0;
+}
+
+.app-body .two-col input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+}

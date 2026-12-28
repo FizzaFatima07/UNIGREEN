@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}Pickups{% endblock %}
+{% block content %}
+  <h1>Pickup Requests</h1>
+  {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Bin</th><th>Location</th><th>Partner</th><th>Status</th><th>Pickup date</th><th>Action</th></tr>
+      {% for p in pickups %}
+        <tr>
+          <td>{{ p.bin.bin_code }}</td>
+          <td>{{ p.bin.location }}</td>
+          <td>{{ p.partner_name }}</td>
+          <td><span class="badge badge-{{ 'verified' if p.status == 'completed' else 'pending' }}">{{ p.status }}</span></td>
+          <td>{{ p.pickup_date or "-" }}</td>
+          <td>
+            {% if p.status == "requested" %}
+              <form method="post" action="/admin/pickups/{{ p.id }}/schedule">
+                <input type="date" name="pickup_date" min="{{ today }}" required>
+                <button type="submit" class="btn btn-primary btn-small">Schedule</button>
+              </form>
+            {% elif p.status == "scheduled" %}
+              <form method="post" action="/admin/pickups/{{ p.id }}/complete">
+                <button type="submit" class="btn btn-primary btn-small">Mark completed</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No pickup requests yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

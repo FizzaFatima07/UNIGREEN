@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Green Events{% endblock %}
+{% block content %}
+  <h1>Green Events</h1>
+  {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/admin/events" style="display: grid; gap: 14px; max-width: 420px; margin: 20px 0 32px">
+    <label style="display: grid; gap: 6px">Title <input name="title" maxlength="120" required></label>
+    <label style="display: grid; gap: 6px">Description <input name="description"></label>
+    <label style="display: grid; gap: 6px">Start date <input type="date" name="start_date" required></label>
+    <label style="display: grid; gap: 6px">End date <input type="date" name="end_date" required></label>
+    <label style="display: grid; gap: 6px">Bonus multiplier <input type="number" name="bonus_multiplier" min="1.1" max="5" step="0.1" value="2.0" required></label>
+    <button type="submit" style="padding: 12px; border: 0; border-radius: 12px; background: #9fd18b; color: #0f1c14; font: inherit; font-weight: 700; cursor: pointer">Create event</button>
+  </form>
+
+  <table>
+    <tr><th>Title</th><th>Start</th><th>End</th><th>Bonus</th><th>Status</th></tr>
+    {% for e in events %}
+      <tr>
+        <td>{{ e.title }}</td>
+        <td>{{ e.start_date }}</td>
+        <td>{{ e.end_date }}</td>
+        <td>×{{ e.bonus_multiplier }}</td>
+        <td>{% if e.start_date > today %}Upcoming{% elif e.end_date < today %}Ended{% else %}Active{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No events yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}
