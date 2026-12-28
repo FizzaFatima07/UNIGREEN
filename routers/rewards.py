@@ -327,13 +327,10 @@ def coupon_confirm(redemption_id: int, request: Request, db: Session = Depends(g
 # VIEW LEADER BOARD - everyone
 # =====================================================================
 
-@router.get("/leaderboard")
-def leaderboard(request: Request, db: Session = Depends(get_db)):
-    """Rank students by the Green Points they EARNED from verified entries
-    (spending points on rewards doesn't drop you down) (FR-11.1, FR-11.2)."""
-    user = get_current_user(request, db)
-    if not user:
-        return to_login()
+def leaderboard_rows(db: Session):
+    """Students ranked by the Green Points they EARNED from verified entries
+    (spending points on rewards doesn't drop you down) (FR-11.1, FR-11.2).
+    Same points = same rank: 1, 1, 3 ... (FR-11.6)"""
     earned = func.sum(RecycleLog.points_awarded).label("earned")
     rows = (db.query(User, earned)
             .join(RecycleLog, RecycleLog.user_id == User.id)
@@ -342,12 +339,68 @@ def leaderboard(request: Request, db: Session = Depends(get_db)):
             .having(earned > 0)
             .order_by(earned.desc(), User.full_name)
             .all())
-    # Same points = same rank (1, 1, 3 ...) (FR-11.6)
     ranking, last_points, rank = [], None, 0
     for i, (student, points) in enumerate(rows, start=1):
         if points != last_points:
             rank, last_points = i, points
         ranking.append({"rank": rank, "user": student, "points": int(points)})
+    return ranking
+
+
+@router.get("/leaderboard")
+def leaderboard(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return to_login()
+    ranking = leaderboard_rows(db)
     me = next((r for r in ranking if r["user"].id == user.id), None)   # FR-11.3
     return render(request, "leaderboard.html", user, db,
                   ranking=ranking, podium=ranking[:3], me=me)
+
+
+# =====================================================================
+# Extra numbers for the dashboard and welcome page (Figma design)
+# =====================================================================
+
+ITEM_ICONS = {"plastic_bottle": "🧴", "can": "🥫", "paper": "📄", "glass": "🍾"}
+ITEM_NAMES = {"plastic_bottle": ("plastic bottle", "plastic bottles"), "can": ("can", "cans"),
+              "paper": ("paper", "paper"), "glass": ("glass", "glass")}   # (one, many)
+
+
+def dashboard_data(user: User, db: Session) -> dict:
+    """Rank, next reward, stats and recent activity for the student dashboard."""
+    from models import GreenEvent        # imported here so Fizza's models stay untouched
+    expire_old_coupons(db)
+    today = datetime.now().date()
+    event = (db.query(GreenEvent)
+             .filter(GreenEvent.start_date <= today, GreenEvent.end_date >= today)
+             .order_by(GreenEvent.end_date).first())
+    if not event:                                     # show the next one coming up
+        event = (db.query(GreenEvent).filter(GreenEvent.start_date > today)
+                 .order_by(GreenEvent.start_date).first())
+    data = {"event": event, "event_live": bool(event and event.start_date <= today)}
+    if is_admin(user):
+        return data
+    me = next((r for r in leaderboard_rows(db) if r["user"].id == user.id), None)
+    next_reward = (db.query(Reward)
+                   .filter(Reward.is_active == True, Reward.stock > 0,
+                           Reward.points_cost > user.green_points)
+                   .order_by(Reward.points_cost).first())
+    items = (db.query(func.coalesce(func.sum(RecycleLog.quantity), 0))
+             .filter(RecycleLog.user_id == user.id, RecycleLog.status == "verified").scalar())
+    coupons = (db.query(Redemption)
+               .filter(Redemption.user_id == user.id, Redemption.status == "issued").count())
+    recent = (db.query(RecycleLog).filter(RecycleLog.user_id == user.id)
+              .order_by(RecycleLog.logged_at.desc()).limit(5).all())
+    data.update(rank=me["rank"] if me else None, next_reward=next_reward,
+                progress=min(100, round(100 * user.green_points / next_reward.points_cost)) if next_reward else 100,
+                items_recycled=int(items or 0), earned=me["points"] if me else 0,
+                coupons_ready=coupons, recent=recent, icons=ITEM_ICONS, names=ITEM_NAMES)
+    return data
+
+
+def welcome_data(db: Session) -> dict:
+    """Real rewards and the top recyclers for the public welcome page."""
+    rewards = (db.query(Reward).filter(Reward.is_active == True)
+               .order_by(Reward.points_cost).limit(6).all())
+    return {"rewards": rewards, "top": leaderboard_rows(db)[:8]}

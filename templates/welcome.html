@@ -1,49 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include "_auth_head.html" %}
   <title>{{ title }} — Small actions, a greener campus.</title>
-  <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="auth-body welcome">
 
-  <header class="navbar">
-    <a href="/" class="logo">🌱 UniGreen</a>
-    <nav>
-      <a href="/login">Login</a>
-      <a href="/signup">Sign Up</a>
+  <header class="w-nav">
+    <a href="/" class="logo"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#green-office">Green Office</a>
     </nav>
+    <a href="/login" class="btn-cream">Log in</a>
   </header>
 
-  <main class="hero">
-    <h1>Small actions, a greener campus.</h1>
-    <p>Recycle your waste, log how many bottles you've recycled, and earn
-       Green Points you can actually spend on food at the cafeteria.</p>
-    <div class="hero-buttons">
-      <a href="/signup" class="btn btn-primary">Get Started</a>
-      <a href="#features" class="btn btn-secondary">How it works</a>
+  <section class="w-hero">
+    <svg class="w-wave" viewBox="0 0 720 760" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="wh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9152"/><stop offset="1" stop-color="#8fbd7c"/></linearGradient></defs>
+      <path d="M140 0H720V760H40C110 660 60 560 70 450 80 330 170 290 150 170 140 100 110 50 140 0Z" fill="url(#wh)"/>
+      <path d="M330 0H720V760H250C300 650 260 560 280 440 300 320 360 280 340 160 330 90 310 40 330 0Z" fill="#9cc887" opacity=".45"/>
+    </svg>
+    <div class="w-copy">
+      <p class="chip">🌱 UET Lahore · Smart Campus Recycling</p>
+      <h1>One bottle can <span>grow a forest.</span></h1>
+      <p class="w-lead">Drop it in a UniGreen bin, log it with a photo and earn Green Points. Spend them on chai and snacks at campus cafés. Pando will guide you!</p>
+      <div class="w-buttons">
+        <a href="/signup" class="btn-glow">Start recycling →</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+      <ol class="w-steps"><li>Recycle</li><li>Log</li><li>Earn</li><li>Grow</li></ol>
     </div>
-  </main>
-
-  <section class="features" id="features">
-    <div class="feature-card">
-      <h3> Log</h3>
-      <p>Enter the number of bottles you've recycled.</p>
-    </div>
-    <div class="feature-card">
-      <h3> Earn</h3>
-      <p>Get Green Points for every item you recycle.</p>
-    </div>
-    <div class="feature-card">
-      <h3> Redeem</h3>
-      <p>Spend your points on food at the university cafeteria.</p>
+    <div class="w-art">
+      <img class="w-leaf" src="/static/img/leaf.png" alt="">
+      <img class="w-pando" src="/static/img/pando.png" alt="Pando the panda, UniGreen's guide">
+      <img class="w-seed" src="/static/img/seed.png" alt="">
+      <img class="w-sprout" src="/static/img/sprout.png" alt="">
+      <p class="bubble"><b>Hi! I'm Pando 👋</b><span>your campus recycling guide</span></p>
     </div>
   </section>
 
-  <footer>
-    <p>UniGreen &middot; UET Lahore &middot;</p>
-  </footer>
+  <section class="w-section" id="how">
+    <p class="chip">How it works</p>
+    <h2>Recycle in 4 easy steps</h2>
+    <p class="w-sub">Pando shows you the way. Every item you recycle turns into Green Points you can spend on campus.</p>
+    <div class="steps-grid">
+      <div class="step"><img src="/static/img/bag.png" alt=""><span class="n">1</span><h3>Recycle</h3><p>Throw a bottle, can, paper or glass into any UniGreen bin.</p></div>
+      <div class="step"><span class="step-icon" aria-hidden="true">📷</span><span class="n">2</span><h3>Log</h3><p>Pick the bin and upload a photo of what you recycled.</p></div>
+      <div class="step"><span class="earn-ball">+30<small>Green Points</small></span><span class="n">3</span><h3>Earn</h3><p>The Green Office checks it and you get your points.</p></div>
+      <div class="step"><img src="/static/img/sprout.png" alt=""><span class="n">4</span><h3>Spend</h3><p>Swap points for chai, snacks and discounts.</p></div>
+    </div>
+    <p class="w-pills"><span>🧴 Bottle · 10 pts</span><span>🥫 Can · 10 pts</span><span>📄 Paper · 5 pts</span><span>🍾 Glass · 15 pts</span></p>
+  </section>
 
+  <section class="w-section" id="rewards">
+    <p class="chip">Rewards</p>
+    <h2>Spend your Green Points</h2>
+    <p class="w-sub">Real treats at campus cafés. Log in, pick a reward and show your coupon at the counter.</p>
+    {% if rewards %}
+    <div class="w-rewards">
+      {% for r in rewards %}
+        <div class="w-reward"><span class="w-reward-ico" aria-hidden="true">🎁</span><span><b>{{ r.title }}</b><small>{{ r.cafe_name }}</small></span><span class="pts-pill">{{ r.points_cost }} pts</span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <p class="center"><a class="w-link" href="/login">🔒 Log in to redeem a reward →</a></p>
+  </section>
+
+  <section class="w-section" id="leaderboard">
+    <p class="chip">Leaderboard</p>
+    <h2>Top recyclers</h2>
+    <p class="w-sub">Friendly competition between students. Can you reach the top?</p>
+    {% if top %}
+    <div class="w-board">
+      <div class="podium w-podium">
+        {% for p in top[:3] %}
+          <div class="podium-step podium-{{ loop.index }}">
+            <span class="initial">{{ p.user.full_name[0] }}</span>
+            <p class="podium-name">{{ p.user.full_name }}</p>
+            <p class="podium-points">{{ p.points }} <span>pts</span></p>
+            <span class="medal">{{ ["🥇","🥈","🥉"][p.rank - 1] }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      {% if top|length > 3 %}
+      <ol class="w-list">
+        {% for p in top[3:] %}
+          <li><span class="r">#{{ p.rank }}</span><b>{{ p.user.full_name }}</b><span class="p">{{ p.points }} pts</span></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </div>
+    {% else %}
+      <p class="w-sub">No points yet. Be the first on the board!</p>
+    {% endif %}
+  </section>
+
+  <section class="w-section" id="green-office">
+    <p class="chip">Green Office</p>
+    <h2>The team behind UniGreen</h2>
+    <p class="w-sub">The Green Office looks after every bin, checks every entry and keeps the rewards coming.</p>
+    <div class="office-grid">
+      <div class="office"><span aria-hidden="true">✅</span><h3>Checks entries</h3><p>Verifies each recycling log so points are fair.</p></div>
+      <div class="office"><span aria-hidden="true">🚛</span><h3>Empties bins</h3><p>Schedules pickups when a bin is full or broken.</p></div>
+      <div class="office"><span aria-hidden="true">🎁</span><h3>Runs rewards</h3><p>Adds café rewards and confirms coupons.</p></div>
+    </div>
+    <div class="office-contact"><b>Found a full or broken bin?</b><span>Log in and use <a href="/report-bin">Report a bin</a>. The Green Office will sort it out.</span></div>
+  </section>
+
+  <footer class="w-foot">🌱 UniGreen · Smart Campus Recycling · UET Lahore · Software Engineering project 2026</footer>
 </body>
 </html>

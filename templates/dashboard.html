@@ -1,25 +1,90 @@
 {% extends "layout.html" %}
-{% block title %}Dashboard{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Home{% endblock %}
 {% block content %}
-  <div class="dash-hero">
-  <section class="hero">
-    <p class="koko-bubble">{% if user.role.value == "admin" %}Koko: here's what needs you today.{% else %}Koko: great to see you again! 🌱{% endif %}</p>
-    <h1>Welcome, {{ user.full_name }}.</h1>
-    {% if user.role.value == "admin" %}
-      <p>{{ pending_count }} recycling entries are waiting for verification and {{ open_reports_count }} bin reports are open.</p>
-      <div class="hero-buttons">
-        <a href="/admin/entries" class="btn btn-primary">Verify Entries</a>
-        <a href="/admin/reports" class="btn btn-secondary">Bin Reports</a>
+<header class="dash-top">
+  <div>
+    <p class="hello">Welcome back,</p>
+    <h1 class="dash-name">{{ user.full_name.split(" ")[0] }} 👋</h1>
+  </div>
+  <span class="avatar" title="{{ user.full_name }}">{{ user.full_name[0] }}</span>
+</header>
+
+{% if user.role.value == "admin" %}
+  <div class="dash-row">
+    <a class="glass stat-big" href="/admin/entries"><span class="stat-num">{{ pending_count }}</span><span>entries waiting for verification</span></a>
+    <a class="glass stat-big" href="/admin/reports"><span class="stat-num">{{ open_reports_count }}</span><span>open bin reports</span></a>
+    {% if event %}
+    <div class="event-card">
+      {{ icon("zap") }}
+      <h3>{{ event.title }}</h3>
+      <p>{{ event.start_date.day }} {{ event.start_date.strftime("%b") }} – {{ event.end_date.day }} {{ event.end_date.strftime("%b") }} · {{ event.bonus_multiplier }}× points{% if not event_live %} (coming up){% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+  <div class="dash-row">
+    <a class="cta" href="/admin/entries"><span class="cta-icon">{{ icon("check") }}</span><span><b>Verify entries</b><small>Check photos and award Green Points</small></span>{{ icon("arrow") }}</a>
+    <a class="cta cta-alt" href="/admin/coupons"><span class="cta-icon">{{ icon("ticket") }}</span><span><b>Confirm a coupon</b><small>Type the code shown at the café</small></span>{{ icon("arrow") }}</a>
+  </div>
+{% else %}
+  <div class="dash-row">
+    <section class="points-card">
+      <span class="coin-wrap">{% include "_token.html" %}</span>
+      <div class="points-text">
+        <p class="label">Your Green Points</p>
+        <p class="points-big">{{ user.green_points }}</p>
+        {% if next_reward %}
+          <div class="bar" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ progress }}%"></span></div>
+          <p class="label">Only {{ next_reward.points_cost - user.green_points }} pts to a {{ next_reward.title }}</p>
+        {% else %}
+          <p class="label">You can afford any reward. <a href="/rewards">Spend them →</a></p>
+        {% endif %}
       </div>
+      {% if rank %}<span class="pill">🏆 Rank #{{ rank }}</span>{% endif %}
+    </section>
+    {% if event %}
+    <div class="event-card">
+      {{ icon("zap") }}
+      <h3>{{ event.title }}</h3>
+      <p>{{ event.start_date.day }} {{ event.start_date.strftime("%b") }} – {{ event.end_date.day }} {{ event.end_date.strftime("%b") }} · {{ event.bonus_multiplier }}× points{% if not event_live %} (coming up){% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="dash-row">
+    <a class="cta" href="/log">
+      <span class="cta-icon">{{ icon("upload") }}</span>
+      <span><b>Log recycling</b><small>Choose the bin and upload a photo, no camera needed</small></span>
+      {{ icon("arrow") }}
+    </a>
+    <div class="glass stat"><span class="stat-num">{{ items_recycled }}</span><span>items recycled</span></div>
+    <div class="glass stat"><span class="stat-num">{{ earned }}</span><span>points earned</span></div>
+    <a class="glass stat" href="/rewards"><span class="stat-num">{{ coupons_ready }}</span><span>coupon{{ "" if coupons_ready == 1 else "s" }} ready</span></a>
+  </div>
+
+  <section class="glass activity">
+    <h2>Recent activity</h2>
+    {% if not recent %}
+      <p class="hint">Nothing yet. <a href="/log">Log your first recycling</a> and Pando will cheer! 🐼</p>
     {% else %}
-      <p>You currently have <strong>{{ user.green_points }} Green Points</strong>.
-         Log your recycling to start earning more.</p>
-      <div class="hero-buttons">
-        <a href="/log" class="btn btn-primary">Log Bottles</a>
-        <a href="/rewards" class="btn btn-secondary">Spend points</a>
-      </div>
+    <div class="table-wrap plain">
+    <table>
+      <thead><tr><th>Date</th><th>Items</th><th class="hide-sm">Bin</th><th>Points</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for e in recent %}
+        <tr>
+          <td>{{ e.logged_at.day }} {{ e.logged_at.strftime("%b") }}</td>
+          <td><b>{{ icons[e.item_type] }} {{ e.quantity }} {{ names[e.item_type][0 if e.quantity == 1 else 1] }}</b></td>
+          <td class="hide-sm">{{ e.bin.bin_code }} · {{ e.bin.location }}</td>
+          <td>{% if e.status == "verified" %}<span class="pts">+{{ e.points_awarded }} pts</span>{% else %}—{% endif %}</td>
+          <td><span class="badge badge-{{ e.status }}">{{ e.status }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="more"><a href="/history">See full history →</a></p>
     {% endif %}
   </section>
-  <img src="/static/koko.jpeg" alt="Koko the panda" class="dash-koko">
-  </div>
+{% endif %}
 {% endblock %}

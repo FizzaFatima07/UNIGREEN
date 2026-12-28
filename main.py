@@ -31,8 +31,9 @@ app.include_router(rewards.router)     # Rewards, Coupons, Confirm Coupons, Lead
 # --- Public pages ---
 
 @app.get("/", response_class=HTMLResponse)
-def welcome(request: Request):
-    return templates.TemplateResponse(request, "welcome.html", {"title": "UniGreen"})
+def welcome(request: Request, db: Session = Depends(get_db)):
+    return templates.TemplateResponse(request, "welcome.html",
+                                      {"title": "UniGreen", **rewards.welcome_data(db)})
 
 
 # --- Signup ---
@@ -120,5 +121,5 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
     user = get_current_user(request, db)
     if not user:
         return RedirectResponse(url="/login")
-    return render(request, "dashboard.html", user, db)
+    return render(request, "dashboard.html", user, db, **rewards.dashboard_data(user, db))
 

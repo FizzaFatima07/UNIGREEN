@@ -1,45 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include "_auth_head.html" %}
   <title>Log In — UniGreen</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <link rel="stylesheet" href="/static/theme.css">
 </head>
-<body>
-
-  <header class="navbar">
-    <a href="/" class="logo">🌱 UniGreen</a>
-    <nav>
-      <a href="/signup">Sign Up</a>
-    </nav>
-  </header>
-
+<body class="auth-body">
   <main class="auth-page">
-    <aside class="auth-art">
-      <img src="/static/koko.jpeg" alt="Koko the panda, UniGreen's helper">
-      <h2>Every bottle grows your Green Points.</h2>
-      <p>Koko missed you! Log in to keep recycling and earning.</p>
-    </aside>
-    <form class="auth-card" method="post" action="/login">
-      <h1>Welcome back</h1>
+    {% set bubble_title = "Welcome back! 👋" %}{% set bubble_text = "Log in to keep earning points" %}
+    {% set tagline = "Every bottle grows<br>your Green Points." %}
+    {% include "_auth_art.html" %}
 
-      {% if error %}
-        <p class="form-error">{{ error }}</p>
-      {% endif %}
+    <div class="auth-side">
+      <a href="/" class="back-link">← Back to home</a>
+      <form class="auth-card" method="post" action="/login">
+        <h1>Log in</h1>
+        <p class="auth-sub">Good to see you again. Pick your role and log in.</p>
 
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
+        <div class="role-tabs" role="tablist" aria-label="I am a">
+          <button type="button" class="tab on" data-role="student" role="tab" aria-selected="true">🎓 Student</button>
+          <button type="button" class="tab" data-role="admin" role="tab" aria-selected="false">🛡️ Admin</button>
+        </div>
 
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" required>
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 
-      <button type="submit" class="btn btn-primary">Log In</button>
+        <label for="email">University email</label>
+        <div class="field"><input type="email" id="email" name="email" required autocomplete="email" placeholder="you@student.uet.edu.pk"><span aria-hidden="true">@</span></div>
 
-      <p class="auth-switch">New here? <a href="/signup">Create an account</a></p>
-    </form>
+        <label for="password">Password</label>
+        <div class="field"><input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Your password"><button type="button" class="peek" aria-label="Show password">👁</button></div>
+
+        <button type="submit" class="btn-glow">Log in →</button>
+        <p class="auth-switch">New to UniGreen? <a href="/signup">Create an account</a></p>
+      </form>
+    </div>
   </main>
-
+<script>
+  // Role tabs only change the hint text: the same login works for students and admins.
+  document.querySelectorAll(".role-tabs .tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".role-tabs .tab").forEach(function (t) {
+        t.classList.toggle("on", t === tab); t.setAttribute("aria-selected", t === tab);
+      });
+      document.getElementById("email").placeholder =
+        tab.dataset.role === "admin" ? "you@uet.edu.pk" : "you@student.uet.edu.pk";
+    });
+  });
+  // Eye button shows / hides the password
+  document.querySelectorAll(".peek").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var input = b.previousElementSibling, show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+</script>
 </body>
 </html>
