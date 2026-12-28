@@ -12,7 +12,7 @@ from auth import (
     create_access_token,
 )
 from deps import templates, COOKIE_NAME, get_current_user, render
-from routers import recycling, bins
+from routers import recycling, bins, rewards
 
 # Create the database tables if they don't exist yet.
 Base.metadata.create_all(bind=engine)
@@ -25,6 +25,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Feature pages, each in its own file under routers/
 app.include_router(recycling.router)   # Log Bottles, Points History, Guide, Verify Entries (Fizza)
 app.include_router(bins.router)        # Report Bin, Manage Bins, Bin Reports (Fizza)
+app.include_router(rewards.router)     # Rewards, Coupons, Confirm Coupons, Leaderboard (Charisma)
 
 
 # --- Public pages ---

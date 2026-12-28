@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Confirm reward{% endblock %}
+{% block content %}
+<h1>Redeem this reward?</h1>
+<div class="card confirm-card">
+  <p class="reward-cafe">{{ reward.cafe_name }}</p>
+  <h2>{{ reward.title }}</h2>
+  <table class="sum">
+    <tr><td>Your Green Points</td><td>{{ user.green_points }}</td></tr>
+    <tr><td>Cost</td><td>−{{ reward.points_cost }}</td></tr>
+    <tr class="sum-total"><td>Left after</td><td>{{ user.green_points - reward.points_cost }}</td></tr>
+  </table>
+  {% if reward.stock <= 0 %}
+    <p class="alert alert-error">This reward is out of stock.</p>
+    <a class="btn btn-secondary" href="/rewards">Back to rewards</a>
+  {% elif user.green_points < reward.points_cost %}
+    <p class="alert alert-error">You need {{ reward.points_cost - user.green_points }} more Green Points.</p>
+    <a class="btn btn-secondary" href="/rewards">Back to rewards</a>
+  {% else %}
+    <p class="hint">You'll get a coupon code that is valid for 7 days.</p>
+    <div class="actions">
+      <form method="post" action="/rewards/{{ reward.id }}/redeem">
+        <button type="submit" class="btn btn-primary">Confirm and get coupon</button>
+      </form>
+      <a class="btn btn-secondary" href="/rewards">Cancel</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

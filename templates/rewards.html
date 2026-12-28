@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}Rewards{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Rewards</h1>
+    <p class="lead">Spend your Green Points at campus cafés. You get a coupon code to show at the counter. It is valid for 7 days.</p>
+  </div>
+  <p class="points-pill">🌱 {{ user.green_points }} <span>Green Points</span></p>
+</div>
+
+{% if msg == "stock" %}<p class="alert alert-error">Sorry, that reward is out of stock.</p>{% endif %}
+{% if msg == "points" %}<p class="alert alert-error">Not enough Green Points for that reward yet.</p>{% endif %}
+{% if msg == "gone" %}<p class="alert alert-error">That reward isn't available any more.</p>{% endif %}
+
+{% if coupons %}
+<h2>My coupons</h2>
+<div class="coupon-list">
+  {% for c in coupons %}
+    <a class="coupon-mini" href="/coupons/{{ c.id }}">
+      <code>{{ c.coupon_code }}</code>
+      <span>{{ c.reward.title }} · {{ c.reward.cafe_name }}</span>
+      <span class="hint">Use by {{ expires_at(c).strftime("%d %b %Y") }}</span>
+    </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>Available rewards</h2>
+{% if not rewards %}
+  <p class="card empty">No rewards right now. Check back soon!</p>
+{% else %}
+<div class="reward-grid">
+  {% for r in rewards %}
+    {% set short = r.points_cost - user.green_points %}
+    <div class="reward-card">
+      <p class="reward-cafe">{{ r.cafe_name }}</p>
+      <h3>{{ r.title }}</h3>
+      <p class="reward-cost">{{ r.points_cost }} <span>Green Points</span></p>
+      <p class="hint">{% if r.stock > 0 %}{{ r.stock }} left{% else %}Out of stock{% endif %}</p>
+      {% if r.stock <= 0 %}
+        <span class="btn btn-disabled">Out of stock</span>
+      {% elif short > 0 %}
+        <span class="btn btn-disabled">Need {{ short }} more</span>
+      {% else %}
+        <a class="btn btn-primary" href="/rewards/{{ r.id }}/redeem">Redeem</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

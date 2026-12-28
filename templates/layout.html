@@ -6,22 +6,33 @@
   <title>{% block title %}UniGreen{% endblock %} — UniGreen</title>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/theme.css">
 </head>
-<body>
+{# on("/log") marks the menu link of the page you are on, so it glows #}
+{% set path = request.url.path %}
+{% macro on(prefix, also="") -%}
+  {% if path == prefix or path.startswith(prefix ~ "/") or (also and path.startswith(also)) %} class="on" aria-current="page"{% endif %}
+{%- endmacro %}
+<body class="app-body">
 
   <header class="navbar">
-    <a href="/dashboard" class="logo">🌱 UniGreen</a>
+    <a href="/dashboard" class="logo"><img src="/static/koko.jpeg" alt="" class="logo-koko">UniGreen</a>
     <nav>
-      <a href="/dashboard">Dashboard</a>
+      <a href="/dashboard"{{ on("/dashboard") }}>Dashboard</a>
       {% if user.role.value == "admin" %}
-        <a href="/admin/entries">Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
-        <a href="/admin/bins">Bins</a>
-        <a href="/admin/reports">Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>
+        <a href="/admin/entries"{{ on("/admin/entries") }}>Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
+        <a href="/admin/bins"{{ on("/admin/bins") }}>Bins</a>
+        <a href="/admin/reports"{{ on("/admin/reports") }}>Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>
+        <a href="/admin/rewards"{{ on("/admin/rewards") }}>Rewards</a>
+        <a href="/admin/coupons"{{ on("/admin/coupons") }}>Confirm Coupons</a>
+        <a href="/leaderboard"{{ on("/leaderboard") }}>Leaderboard</a>
       {% else %}
-        <a href="/log">Log Bottles</a>
-        <a href="/history">Points History</a>
-        <a href="/guide">Recycling Guide</a>
-        <a href="/report-bin">Report Bin</a>
+        <a href="/log"{{ on("/log") }}>Log Bottles</a>
+        <a href="/history"{{ on("/history") }}>Points History</a>
+        <a href="/guide"{{ on("/guide") }}>Recycling Guide</a>
+        <a href="/report-bin"{{ on("/report-bin") }}>Report Bin</a>
+        <a href="/rewards"{{ on("/rewards", "/coupons") }}>Rewards</a>
+        <a href="/leaderboard"{{ on("/leaderboard") }}>Leaderboard</a>
       {% endif %}
       <a href="/logout">Log Out</a>
     </nav>

@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block title %}Confirm Coupons{% endblock %}
+{% block content %}
+<h1>Confirm coupons</h1>
+<p class="lead">Type the code the student shows at the counter.</p>
+
+{% if done %}<p class="alert alert-ok">Coupon {{ done }} confirmed. Give the reward to the student.</p>{% endif %}
+
+<form class="card coupon-search" method="get" action="/admin/coupons">
+  <label for="code" class="sr-only">Coupon code</label>
+  <input id="code" name="code" placeholder="UGC-XXXXX" value="{{ code }}" autocomplete="off" autofocus required>
+  <button class="btn btn-primary">Check code</button>
+</form>
+
+{% if problem == "invalid" %}
+  <p class="alert alert-error">Invalid code: no coupon is called <strong>{{ code }}</strong>. Check the code again.</p>
+{% elif found %}
+  <div class="card coupon-result">
+    <div class="report-head">
+      <code class="coupon-code-sm">{{ found.coupon_code }}</code>
+      <span class="badge badge-{{ found.status }}">{{ found.status }}</span>
+    </div>
+    <p><strong>{{ found.reward.title }}</strong> · {{ found.reward.cafe_name }}</p>
+    <p>Student: {{ found.user.full_name }} <span class="hint">({{ found.user.email }})</span></p>
+    {% if problem == "used" %}
+      <p class="alert alert-error">Already used on {{ found.used_at.strftime("%d %b %Y, %H:%M") }}. Don't give the reward again.</p>
+    {% elif problem == "expired" %}
+      <p class="alert alert-error">Expired on {{ expires_at(found).strftime("%d %b %Y") }}. This coupon can't be used.</p>
+    {% else %}
+      <p class="hint">Valid until {{ expires_at(found).strftime("%d %b %Y, %H:%M") }}.</p>
+      <form method="post" action="/admin/coupons/{{ found.id }}/confirm">
+        <button class="btn btn-primary">Give reward and confirm</button>
+      </form>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if recent %}
+<h2>Recently confirmed</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Used</th><th>Code</th><th>Reward</th><th>Student</th></tr></thead>
+  <tbody>
+  {% for r in recent %}
+    <tr>
+      <td>{{ r.used_at.strftime("%d %b %Y, %H:%M") }}</td>
+      <td><code>{{ r.coupon_code }}</code></td>
+      <td>{{ r.reward.title }} <span class="hint">· {{ r.reward.cafe_name }}</span></td>
+      <td>{{ r.user.full_name }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

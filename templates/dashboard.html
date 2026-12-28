@@ -1,7 +1,9 @@
 {% extends "layout.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
+  <div class="dash-hero">
   <section class="hero">
+    <p class="koko-bubble">{% if user.role.value == "admin" %}Koko: here's what needs you today.{% else %}Koko: great to see you again! 🌱{% endif %}</p>
     <h1>Welcome, {{ user.full_name }}.</h1>
     {% if user.role.value == "admin" %}
       <p>{{ pending_count }} recycling entries are waiting for verification and {{ open_reports_count }} bin reports are open.</p>
@@ -14,8 +16,10 @@
          Log your recycling to start earning more.</p>
       <div class="hero-buttons">
         <a href="/log" class="btn btn-primary">Log Bottles</a>
-        <a href="/history" class="btn btn-secondary">Points History</a>
+        <a href="/rewards" class="btn btn-secondary">Spend points</a>
       </div>
     {% endif %}
   </section>
+  <img src="/static/koko.jpeg" alt="Koko the panda" class="dash-koko">
+  </div>
 {% endblock %}

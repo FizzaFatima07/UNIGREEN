@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block title %}Manage Rewards{% endblock %}
+{% block content %}
+<h1>Manage rewards</h1>
+
+{% if done == "added" %}<p class="alert alert-ok">Reward added.</p>{% endif %}
+{% if done == "saved" %}<p class="alert alert-ok">Reward saved.</p>{% endif %}
+{% if done == "off" %}<p class="alert alert-info">Reward deactivated. Students can't see it now.</p>{% endif %}
+{% if done == "on" %}<p class="alert alert-ok">Reward is active again.</p>{% endif %}
+{% if error %}<p class="alert alert-error">{{ error }}</p>{% endif %}
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Reward</th><th>Café</th><th>Cost</th><th>Stock</th><th>Coupons</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rewards %}
+    <tr {% if not r.is_active %}class="row-off"{% endif %}>
+      <td>{{ r.title }}</td>
+      <td>{{ r.cafe_name }}</td>
+      <td>{{ r.points_cost }}</td>
+      <td>{{ r.stock }}</td>
+      <td>{{ issued.get(r.id, 0) }}</td>
+      <td>{% if r.is_active %}<span class="badge badge-verified">active</span>{% else %}<span class="badge badge-expired">inactive</span>{% endif %}</td>
+      <td class="actions">
+        <a class="btn btn-small btn-secondary" href="/admin/rewards/{{ r.id }}/edit">Edit</a>
+        <form method="post" action="/admin/rewards/{{ r.id }}/toggle">
+          <button class="btn btn-small {% if r.is_active %}btn-secondary{% else %}btn-primary{% endif %}">{% if r.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="hint">No rewards yet. Add the first one below.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Add a reward</h2>
+{% set action = "/admin/rewards" %}{% set button = "Add reward" %}
+{% include "_reward_form.html" %}
+{% endblock %}
