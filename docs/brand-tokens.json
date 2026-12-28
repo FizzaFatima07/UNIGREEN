@@ -1,0 +1,276 @@
+{
+ "name": "UniGreen",
+ "version": 1,
+ "meta": {
+  "source": "UniGreen website static/theme.css (feature/rewards) and the Figma file \"UniGreen Screens\""
+ },
+ "color": {
+  "themes": [
+   {
+    "id": "forest",
+    "name": "Forest (dark)"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "night",
+    "value": "#0b160f",
+    "usage": "Page background and the dark end of the background gradient (148°, night 17% → deep 83%)."
+   },
+   {
+    "name": "deep",
+    "value": "#1f3a28",
+    "usage": "Light end of the background gradient; fill of the points card and coupon (with forest-mid)."
+   },
+   {
+    "name": "forest-mid",
+    "value": "#2d5a3a",
+    "usage": "Top of the points card and coupon gradient (forest-mid → #1a3324)."
+   },
+   {
+    "name": "glass",
+    "value": "rgba(255, 255, 255, 0.06)",
+    "usage": "Fill of every glass card, input and table on the dark ground."
+   },
+   {
+    "name": "glass-line",
+    "value": "rgba(255, 255, 255, 0.14)",
+    "usage": "1px border of glass cards, inputs and pills."
+   },
+   {
+    "name": "cream",
+    "value": "#f1e9d8",
+    "usage": "Headings, the logo word, big numbers. Text on night/deep (15:1)."
+   },
+   {
+    "name": "text",
+    "value": "#c9d6c2",
+    "usage": "Body text and labels on night (12:1) and deep (8:1)."
+   },
+   {
+    "name": "label",
+    "value": "#a9c99a",
+    "usage": "Table headers and small captions on night (10:1) and deep (7:1)."
+   },
+   {
+    "name": "mint",
+    "value": "#c8f0b0",
+    "usage": "Links, the active menu glow, Green Points highlights, tag chips. On night 14.6:1."
+   },
+   {
+    "name": "mint-strong",
+    "value": "#a9e08f",
+    "usage": "Focused input border and its glow."
+   },
+   {
+    "name": "leaf",
+    "value": "#5c8a52",
+    "usage": "Logo green and the end of the primary button gradient. 4.6:1 on night: fills and large shapes only, never body text."
+   },
+   {
+    "name": "leaf-light",
+    "value": "#b6e59c",
+    "usage": "Start of the primary button gradient (leaf-light → leaf)."
+   },
+   {
+    "name": "wave",
+    "value": "#7fb06c",
+    "usage": "The green wave panel on Log in / Sign up / Welcome."
+   },
+   {
+    "name": "ink-dark",
+    "value": "#10200f",
+    "usage": "Text on mint (13:1), leaf-light (12:1) and the primary button. Only 4.2:1 on plain leaf, so button labels sit centred where the gradient is lighter."
+   },
+   {
+    "name": "gold",
+    "value": "#f3dca8",
+    "usage": "Green event card text and border tint (13:1 on night)."
+   },
+   {
+    "name": "ok",
+    "value": "#8fd17a",
+    "usage": "Status: verified, used, active. Shown as text on a 16% tint of itself."
+   },
+   {
+    "name": "wait",
+    "value": "#e3b04b",
+    "usage": "Status: pending, issued, requested."
+   },
+   {
+    "name": "bad",
+    "value": "#d9694f",
+    "usage": "Status: rejected, expired, errors (5.4:1 on night). Small use only, always with the word."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "display": "\"Bricolage Grotesque\", \"Segoe UI\", sans-serif",
+   "body": "\"DM Sans\", \"Segoe UI\", sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "hero",
+      "fontSize": "64px",
+      "lineHeight": "66px",
+      "fontWeight": 800,
+      "usage": "Welcome headline: One bottle can grow a forest."
+     },
+     {
+      "name": "h1",
+      "fontSize": "40px",
+      "lineHeight": "44px",
+      "fontWeight": 800,
+      "usage": "Page titles, Log in."
+     },
+     {
+      "name": "points",
+      "fontSize": "64px",
+      "lineHeight": "64px",
+      "fontWeight": 800,
+      "usage": "The Green Points number on the dashboard."
+     },
+     {
+      "name": "h2",
+      "fontSize": "28px",
+      "lineHeight": "32px",
+      "fontWeight": 700,
+      "usage": "Section titles, card titles."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "body",
+    "styles": [
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "usage": "Paragraphs and table cells."
+     },
+     {
+      "name": "small",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "usage": "Hints, captions."
+     },
+     {
+      "name": "label",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 500,
+      "usage": "Form labels, table headers."
+     },
+     {
+      "name": "button",
+      "fontSize": "16px",
+      "lineHeight": "20px",
+      "fontWeight": 700,
+      "usage": "Buttons, active menu item."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Gap inside the role tabs and pills."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Label to input; gap between menu items."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Menu item vertical padding."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Input side padding; gap between cards in a row."
+   },
+   {
+    "name": "space-5",
+    "value": "22px",
+    "usage": "Gap between dashboard rows."
+   },
+   {
+    "name": "space-6",
+    "value": "28px",
+    "usage": "Padding of big cards (points card, CTA)."
+   },
+   {
+    "name": "space-7",
+    "value": "40px",
+    "usage": "Page padding; form card side padding."
+   },
+   {
+    "name": "space-8",
+    "value": "80px",
+    "usage": "Side margin of the welcome page and auth art."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "14px",
+    "usage": "Inputs, sidebar menu items."
+   },
+   {
+    "name": "radius-md",
+    "value": "20px",
+    "usage": "Small cards, coupon chips, speech bubble."
+   },
+   {
+    "name": "radius-lg",
+    "value": "24px",
+    "usage": "Glass cards, tables."
+   },
+   {
+    "name": "radius-xl",
+    "value": "28px",
+    "usage": "Points card, form card, CTA card."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Buttons, tags, status badges, nav glow."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "glow-mint",
+    "value": "0 0 14px rgba(199, 240, 176, 0.4)",
+    "usage": "Active menu item and focused input."
+   },
+   {
+    "name": "glow-button",
+    "value": "0 8px 18px rgba(153, 219, 128, 0.35)",
+    "usage": "Primary pill button."
+   },
+   {
+    "name": "lift-card",
+    "value": "0 24px 60px rgba(0, 0, 0, 0.3)",
+    "usage": "Floating form card on Log in / Sign up."
+   }
+  ]
+ }
+}
