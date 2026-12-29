@@ -261,6 +261,13 @@ html { background: var(--night, #0b160f); }
 .field:focus-within { border: 1.6px solid var(--mint-strong); box-shadow: 0 0 14px rgba(168, 224, 143, 0.35); }
 .field input { flex: 1; min-width: 0; border: 0; background: none; color: var(--cream); font: 0.95rem var(--font-body); outline: none; }
 .field input::placeholder { color: rgba(201, 214, 194, 0.55); }
+.field select { flex: 1; min-width: 0; border: 0; background: none; color: var(--cream); font: 0.95rem var(--font-body); outline: none; appearance: none; cursor: pointer; }
+.field select:invalid { color: rgba(201, 214, 194, 0.55); }
+.field select option { background: #1f3a28; color: var(--cream); }
+/* Leaderboard tabs (Students / Departments) */
+.tabs { display: flex; gap: 8px; margin: 0 0 22px; flex-wrap: wrap; }
+.tabs a { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--glass-line, rgba(255,255,255,.14)); background: rgba(255,255,255,.06); color: var(--text, #c9d6c2); text-decoration: none; font-weight: 600; }
+.tabs a.on { background: rgba(200,240,176,.14); border-color: #c8f0b0; color: #c8f0b0; box-shadow: 0 0 14px rgba(199,240,176,.4); }
 .field span, .peek { color: var(--text); font-size: 1rem; }
 .peek { border: 0; background: none; cursor: pointer; padding: 4px; }
 .role-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); }

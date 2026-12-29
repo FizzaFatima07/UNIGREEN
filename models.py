@@ -28,6 +28,18 @@ REPORT_STATUSES = ("open", "resolved")
 PICKUP_STATUSES = ("requested", "scheduled", "completed")
 COUPON_STATUSES = ("issued", "used", "expired")
 
+# UET Lahore departments a student can pick at signup
+DEPARTMENTS = (
+    "Architecture",
+    "Chemical Engineering",
+    "Civil Engineering",
+    "Computer Engineering",
+    "Computer Science",
+    "Electrical Engineering",
+    "Mechanical Engineering",
+    "Mechatronics Engineering",
+)
+
 
 class User(Base):
     __tablename__ = "users"
@@ -37,6 +49,7 @@ class User(Base):
     email = Column(String(120), unique=True, index=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
     role = Column(Enum(UserRole), default=UserRole.student, nullable=False)
+    department = Column(String(60), nullable=True)   # empty for admins
     green_points = Column(Integer, default=0, nullable=False)
     created_at = Column(DateTime, server_default=func.now())
 

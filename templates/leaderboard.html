@@ -2,6 +2,54 @@
 {% block title %}Leaderboard{% endblock %}
 {% block content %}
 <h1>Leaderboard</h1>
+
+<nav class="tabs" aria-label="Leaderboard view">
+  <a href="/leaderboard"{% if tab == "students" %} class="on" aria-current="page"{% endif %}>Students</a>
+  <a href="/leaderboard?tab=departments"{% if tab == "departments" %} class="on" aria-current="page"{% endif %}>Departments</a>
+</nav>
+
+{% if tab == "departments" %}
+<p class="lead">Departments ranked by the Green Points their students earned from verified recycling.</p>
+
+{% if not depts %}
+  <p class="card empty">No department has points yet. <a href="/log">Log your recycling</a> to put yours on the board.</p>
+{% else %}
+  <div class="podium">
+    {% for p in podium %}
+      <div class="podium-step podium-{{ loop.index }}{% if p.name == user.department %} is-me{% endif %}">
+        <span class="medal">{{ ["🥇","🥈","🥉"][p.rank - 1] }}</span>
+        <p class="podium-name">{{ p.name }}</p>
+        <p class="podium-points">{{ p.points }} <span>pts</span></p>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if user.department %}
+    {% set mine = depts | selectattr("name", "equalto", user.department) | first %}
+    <p class="my-rank">
+      {% if mine %}{{ user.department }} is <strong>#{{ mine.rank }}</strong> with <strong>{{ mine.points }}</strong> Green Points.
+      {% else %}{{ user.department }} isn't on the board yet. <a href="/log">Log your recycling</a> to get it started.{% endif %}
+    </p>
+  {% endif %}
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Rank</th><th>Department</th><th>Students recycling</th><th>Green Points earned</th></tr></thead>
+    <tbody>
+    {% for d in depts %}
+      <tr {% if d.name == user.department %}class="row-me"{% endif %}>
+        <td>#{{ d.rank }}</td>
+        <td>{{ d.name }}{% if d.name == user.department %} <span class="hint">(yours)</span>{% endif %}</td>
+        <td>{{ d.students }}</td>
+        <td>{{ d.points }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endif %}
+
+{% else %}
 <p class="lead">Students ranked by the Green Points they earned from verified recycling.</p>
 
 {% if not ranking %}
@@ -26,17 +74,19 @@
 
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Rank</th><th>Student</th><th>Green Points earned</th></tr></thead>
+    <thead><tr><th>Rank</th><th>Student</th><th>Department</th><th>Green Points earned</th></tr></thead>
     <tbody>
     {% for r in ranking %}
       <tr {% if r.user.id == user.id %}class="row-me"{% endif %}>
         <td>#{{ r.rank }}</td>
         <td>{{ r.user.full_name }}{% if r.user.id == user.id %} <span class="hint">(you)</span>{% endif %}</td>
+        <td>{{ r.user.department or "–" }}</td>
         <td>{{ r.points }}</td>
       </tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
+{% endif %}
 {% endif %}
 {% endblock %}

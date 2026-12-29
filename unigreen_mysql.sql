@@ -14,6 +14,7 @@ CREATE TABLE users (
   email         VARCHAR(120) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   role          ENUM('student','admin') NOT NULL DEFAULT 'student',
+  department    VARCHAR(60) NULL,
   green_points  INT NOT NULL DEFAULT 0,
   created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -115,21 +116,21 @@ CREATE TABLE pickup_requests (
 ) ENGINE=InnoDB;
 
 -- ---------- sample data ----------
-INSERT INTO users (full_name,email,password_hash,role,green_points,created_at) VALUES
-  ('Ali Raza','ali.raza@uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','admin',0,'2026-08-23 09:00:00'),
-  ('Sana Malik','sana.malik@uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','admin',0,'2026-08-24 09:00:00'),
-  ('Fizza Fatima','fizza.fatima@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',60,'2026-08-25 09:00:00'),
-  ('Charisma Angel','charisma.angel@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',20,'2026-08-26 09:00:00'),
-  ('Irta Rehman','irta.rehman@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',50,'2026-08-27 09:00:00'),
-  ('Ahmed Khan','ahmed.khan@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',0,'2026-08-28 09:00:00'),
-  ('Ayesha Siddiqui','ayesha.siddiqui@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',120,'2026-08-29 09:00:00'),
-  ('Hamza Tariq','hamza.tariq@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',160,'2026-08-30 09:00:00'),
-  ('Zainab Hussain','zainab.hussain@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',60,'2026-08-31 09:00:00'),
-  ('Usman Ali','usman.ali@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',25,'2026-08-22 09:00:00'),
-  ('Maryam Iqbal','maryam.iqbal@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',95,'2026-08-23 09:00:00'),
-  ('Bilal Ahmed','bilal.ahmed@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',160,'2026-08-24 09:00:00'),
-  ('Hira Javed','hira.javed@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',60,'2026-08-25 09:00:00'),
-  ('Saad Qureshi','saad.qureshi@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student',40,'2026-08-26 09:00:00');
+INSERT INTO users (full_name,email,password_hash,role,department,green_points,created_at) VALUES
+  ('Ali Raza','ali.raza@uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','admin',NULL,0,'2026-08-23 09:00:00'),
+  ('Sana Malik','sana.malik@uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','admin',NULL,0,'2026-08-24 09:00:00'),
+  ('Fizza Fatima','fizza.fatima@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Computer Engineering',60,'2026-08-25 09:00:00'),
+  ('Charisma Angel','charisma.angel@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Computer Engineering',20,'2026-08-26 09:00:00'),
+  ('Irta Rehman','irta.rehman@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Computer Engineering',50,'2026-08-27 09:00:00'),
+  ('Ahmed Khan','ahmed.khan@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Electrical Engineering',0,'2026-08-28 09:00:00'),
+  ('Ayesha Siddiqui','ayesha.siddiqui@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Computer Science',120,'2026-08-29 09:00:00'),
+  ('Hamza Tariq','hamza.tariq@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Mechanical Engineering',160,'2026-08-30 09:00:00'),
+  ('Zainab Hussain','zainab.hussain@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Civil Engineering',60,'2026-08-31 09:00:00'),
+  ('Usman Ali','usman.ali@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Electrical Engineering',25,'2026-08-22 09:00:00'),
+  ('Maryam Iqbal','maryam.iqbal@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Computer Science',95,'2026-08-23 09:00:00'),
+  ('Bilal Ahmed','bilal.ahmed@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Mechanical Engineering',160,'2026-08-24 09:00:00'),
+  ('Hira Javed','hira.javed@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Chemical Engineering',60,'2026-08-25 09:00:00'),
+  ('Saad Qureshi','saad.qureshi@student.uet.edu.pk','$2b$12$N/ej5YaLpPJHw6kGD9VtJ.YWQ0XBNa/feVM1M8qQcJCUte17BNYcK','student','Civil Engineering',40,'2026-08-26 09:00:00');
 
 INSERT INTO bins (bin_code,location,bin_type,status) VALUES
   ('UG-B01','Main Cafeteria entrance','plastic','active'),

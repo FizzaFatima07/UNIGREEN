@@ -12,6 +12,7 @@ from auth import (
     create_access_token,
 )
 from deps import templates, COOKIE_NAME, get_current_user, render
+from models import DEPARTMENTS
 from routers import recycling, bins, rewards, admin
 
 # Create the database tables if they don't exist yet.
@@ -39,7 +40,7 @@ def welcome(request: Request, db: Session = Depends(get_db)):
 
 @app.get("/signup", response_class=HTMLResponse)
 def signup_form(request: Request):
-    return templates.TemplateResponse(request, "signup.html", {})
+    return templates.TemplateResponse(request, "signup.html", {"departments": DEPARTMENTS})
 
 
 @app.post("/signup")
@@ -48,14 +49,23 @@ def signup_submit(
     full_name: str = Form(...),
     email: str = Form(...),
     password: str = Form(...),
+    department: str = Form(""),
     db: Session = Depends(get_db),
 ):
+    if department not in DEPARTMENTS:
+        return templates.TemplateResponse(
+            request,
+            "signup.html",
+            {"error": "Please choose your department.", "departments": DEPARTMENTS},
+            status_code=400,
+        )
+
     existing = db.query(User).filter(User.email == email).first()
     if existing:
         return templates.TemplateResponse(
             request,
             "signup.html",
-            {"error": "An account with this email already exists."},
+            {"error": "An account with this email already exists.", "departments": DEPARTMENTS},
             status_code=400,
         )
 
@@ -64,6 +74,7 @@ def signup_submit(
         email=email,
         password_hash=hash_password(password),
         role=UserRole.student,
+        department=department,
     )
     db.add(user)
     db.commit()
