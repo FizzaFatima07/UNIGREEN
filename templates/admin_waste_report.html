@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% from "_charts.html" import hbars, columns %}
+{% block title %}Waste Report{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Waste Report</h1>
+  <a class="btn btn-secondary" href="/admin/waste-report.csv">Download CSV</a>
+</div>
+<p class="lead">How much UET Lahore recycled. Only verified entries are counted. Report date: {{ today.strftime("%d %b %Y") }}.</p>
+
+<div class="dash-row">
+  <div class="glass stat-big"><span class="stat-num">{{ report.total_items }}</span><span>items recycled</span></div>
+  <div class="glass stat-big"><span class="stat-num">{{ report.total_points }}</span><span>Green Points given</span></div>
+  <div class="glass stat-big"><span class="stat-num">{{ report.entries }}</span><span>verified entries</span></div>
+  <div class="glass stat-big"><span class="stat-num">{{ report.pickups_done }}</span><span>pickups completed</span></div>
+</div>
+
+<div class="chart-grid">
+  <section class="card chart-card">
+    <h2>Items per month</h2>
+    {{ columns(report.by_month) }}
+  </section>
+  <section class="card chart-card">
+    <h2>By item type</h2>
+    {{ hbars(report.by_type) }}
+  </section>
+  <section class="card chart-card">
+    <h2>By department</h2>
+    {% if report.by_dept %}{{ hbars(report.by_dept) }}{% else %}<p class="hint">No verified entries yet.</p>{% endif %}
+  </section>
+  <section class="card chart-card">
+    <h2>By bin</h2>
+    {% if report.by_bin %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>Bin</th><th>Location</th><th>Items</th></tr></thead>
+      <tbody>{% for b in report.by_bin %}<tr><td>{{ b.label }}</td><td>{{ b.location }}</td><td>{{ b["items"] }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="hint">No verified entries yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from deps import get_current_user, is_admin, render
+from routers.reports import recycling_summary
 from models import (Bin, BinReport, GreenEvent, PickupRequest, RecycleLog,
                     Redemption, User, UserRole)
 router = APIRouter()
@@ -32,7 +33,11 @@ def admin_dashboard(request: Request, db: Session = Depends(get_db)):
                                                      GreenEvent.end_date >= today).count(),
         "Unused coupons": db.query(Redemption).filter(Redemption.status == "issued").count(),
     }
-    return render(request, "admin_dashboard.html", user, db, stats=stats)
+    links = {"Students": "/admin/users", "Entries to verify": "/admin/entries",
+             "Open bin reports": "/admin/reports", "Unfinished pickups": "/admin/pickups",
+             "Active events": "/admin/events", "Unused coupons": "/admin/coupons"}
+    return render(request, "admin_dashboard.html", user, db, stats=stats, links=links,
+                  report=recycling_summary(db))
 
 
 # ---------- Manage Users ----------

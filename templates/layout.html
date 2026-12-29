@@ -29,6 +29,7 @@
         <a href="/admin/users"{{ on("/admin/users") }}>{{ icon("check") }}Users</a>
         <a href="/admin/events"{{ on("/admin/events") }}>{{ icon("gift") }}Green Events</a>
         <a href="/admin/pickups"{{ on("/admin/pickups") }}>{{ icon("bin") }}Pickups</a>
+        <a href="/admin/waste-report"{{ on("/admin/waste-report") }}>{{ icon("trophy") }}Waste Report</a>
         <a href="/admin/entries"{{ on("/admin/entries") }}>{{ icon("check") }}Verify Entries{% if pending_count %} <span class="count">{{ pending_count }}</span>{% endif %}</a>
         <a href="/admin/bins"{{ on("/admin/bins") }}>{{ icon("bin") }}Bins</a>
         <a href="/admin/reports"{{ on("/admin/reports") }}>{{ icon("alert") }}Bin Reports{% if open_reports_count %} <span class="count">{{ open_reports_count }}</span>{% endif %}</a>

@@ -13,7 +13,7 @@ from auth import (
 )
 from deps import templates, COOKIE_NAME, get_current_user, render
 from models import DEPARTMENTS
-from routers import recycling, bins, rewards, admin
+from routers import recycling, bins, rewards, admin, reports
 
 # Create the database tables if they don't exist yet.
 Base.metadata.create_all(bind=engine)
@@ -27,7 +27,8 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(recycling.router)   # Log Bottles, Points History, Guide, Verify Entries (Fizza)
 app.include_router(bins.router)        # Report Bin, Manage Bins, Bin Reports (Fizza)
 app.include_router(rewards.router)     # Rewards, Coupons, Confirm Coupons, Leaderboard (Charisma)
-app.include_router(admin.router)
+app.include_router(admin.router)       # Admin dashboard, Users, Events, Pickups, Bin Map (Irta)
+app.include_router(reports.router)     # Waste Report
 # --- Public pages ---
 
 @app.get("/", response_class=HTMLResponse)
@@ -52,6 +53,16 @@ def signup_submit(
     department: str = Form(""),
     db: Session = Depends(get_db),
 ):
+    email = email.strip().lower()
+    if not (email.endswith("@student.uet.edu.pk") or email.endswith("@uet.edu.pk")):
+        return templates.TemplateResponse(
+            request,
+            "signup.html",
+            {"error": "Please use your UET email (ending in @student.uet.edu.pk).",
+             "departments": DEPARTMENTS},
+            status_code=400,
+        )
+
     if department not in DEPARTMENTS:
         return templates.TemplateResponse(
             request,

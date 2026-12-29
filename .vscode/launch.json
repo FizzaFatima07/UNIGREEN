@@ -1,0 +1,28 @@
+{
+  // VS Code debugger for UniGreen. Press F5 (Run > Start Debugging).
+  // Needs the "Python Debugger" extension and the venv selected as the interpreter.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "UniGreen: FastAPI (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "jinja": true,
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "UniGreen: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
+    }
+  ]
+}
