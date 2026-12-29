@@ -347,14 +347,39 @@ def leaderboard_rows(db: Session):
     return ranking
 
 
+def department_rows(db: Session):
+    """Departments ranked by the Green Points their students earned from
+    verified entries. Same points = same rank."""
+    earned = func.sum(RecycleLog.points_awarded).label("earned")
+    students = func.count(func.distinct(User.id)).label("students")
+    rows = (db.query(User.department, earned, students)
+            .join(RecycleLog, RecycleLog.user_id == User.id)
+            .filter(RecycleLog.status == "verified", User.role == UserRole.student,
+                    User.department.isnot(None))
+            .group_by(User.department)
+            .having(earned > 0)
+            .order_by(earned.desc(), User.department)
+            .all())
+    ranking, last_points, rank = [], None, 0
+    for i, (dept, points, count) in enumerate(rows, start=1):
+        if points != last_points:
+            rank, last_points = i, points
+        ranking.append({"rank": rank, "name": dept, "points": int(points), "students": count})
+    return ranking
+
+
 @router.get("/leaderboard")
-def leaderboard(request: Request, db: Session = Depends(get_db)):
+def leaderboard(request: Request, tab: str = "students", db: Session = Depends(get_db)):
     user = get_current_user(request, db)
     if not user:
         return to_login()
+    if tab == "departments":
+        depts = department_rows(db)
+        return render(request, "leaderboard.html", user, db, tab="departments",
+                      depts=depts, podium=depts[:3])
     ranking = leaderboard_rows(db)
     me = next((r for r in ranking if r["user"].id == user.id), None)   # FR-11.3
-    return render(request, "leaderboard.html", user, db,
+    return render(request, "leaderboard.html", user, db, tab="students",
                   ranking=ranking, podium=ranking[:3], me=me)
 
 
