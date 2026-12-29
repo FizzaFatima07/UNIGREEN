@@ -13,6 +13,7 @@
     <button type="submit" style="padding: 12px; border: 0; border-radius: 12px; background: #9fd18b; color: #0f1c14; font: inherit; font-weight: 700; cursor: pointer">Create event</button>
   </form>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Title</th><th>Start</th><th>End</th><th>Bonus</th><th>Status</th></tr>
     {% for e in events %}
@@ -27,4 +28,5 @@
       <tr><td colspan="5">No events yet.</td></tr>
     {% endfor %}
   </table>
+  </div>
 {% endblock %}
