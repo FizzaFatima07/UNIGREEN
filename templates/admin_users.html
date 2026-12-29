@@ -16,7 +16,7 @@
             {% if u.id != user.id %}
               <form method="post" action="/admin/users/{{ u.id }}/role">
                 <input type="hidden" name="role" value="{{ 'student' if u.role.value == 'admin' else 'admin' }}">
-                <button type="submit">Make {{ 'student' if u.role.value == 'admin' else 'admin' }}</button>
+                <button type="submit" class="btn btn-small btn-secondary">Make {{ 'student' if u.role.value == 'admin' else 'admin' }}</button>
               </form>
             {% endif %}
           </td>

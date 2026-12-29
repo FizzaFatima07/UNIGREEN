@@ -1,10 +1,28 @@
 {% extends "layout.html" %}
+{% from "_charts.html" import hbars, columns %}
 {% block title %}Admin Dashboard{% endblock %}
 {% block content %}
   <h1>Admin Dashboard</h1>
-  {% set biggest = [stats.values()|max, 1]|max %}
-  {% for label, value in stats.items() %}
-    <p style="margin: 16px 0 4px">{{ label }}: <strong>{{ value }}</strong></p>
-    <div style="height: 14px; width: {{ value / biggest * 100 }}%; background: #9fd18b; border-radius: 7px"></div>
-  {% endfor %}
+  <p class="lead">What needs attention today, and how the campus is recycling.</p>
+
+  <div class="stat-grid">
+    {% for label, value in stats.items() %}
+      {% set link = links.get(label) %}
+      {% if link %}<a class="glass stat" href="{{ link }}">{% else %}<div class="glass stat">{% endif %}
+        <span class="stat-num">{{ value }}</span><span>{{ label }}</span>
+      {% if link %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="chart-grid">
+    <section class="card chart-card">
+      <h2>Items recycled per month</h2>
+      {{ columns(report.by_month) }}
+    </section>
+    <section class="card chart-card">
+      <h2>By item type</h2>
+      {{ hbars(report.by_type) }}
+      <p class="chart-foot"><a href="/admin/waste-report">Full waste report →</a></p>
+    </section>
+  </div>
 {% endblock %}

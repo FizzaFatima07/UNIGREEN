@@ -517,3 +517,21 @@ table.sum .sum-total td { border-bottom: 0; color: var(--mint); font-size: 1.05r
 @media (max-width: 760px) {
   .two-col { grid-template-columns: minmax(0, 1fr); }
 }
+/* ---------- Charts (admin dashboard, waste report) ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.stat-grid .stat { padding: 20px; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.chart-card h2 { font-family: var(--font-head); font-size: 1.15rem; color: var(--cream); margin: 0 0 16px; }
+.chart-foot { margin: 14px 0 0; }
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hbars li { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; align-items: center; gap: 12px; }
+.hbar-label { color: var(--text); font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.hbar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #b6e59c, #5c8a52); }
+.hbar-value { color: var(--cream); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.cols-chart { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding-top: 8px; }
+.cols-chart .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.col-bar { width: 70%; max-width: 46px; min-height: 2px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, #c8f0b0, #5c8a52); }
+.col-value { color: var(--cream); font-weight: 600; font-size: .85rem; }
+.col-label { color: var(--label); font-size: .78rem; white-space: nowrap; }
+.chart-card td:first-child { white-space: nowrap; }

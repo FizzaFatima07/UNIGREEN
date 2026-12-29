@@ -1,0 +1,26 @@
+{# Simple CSS charts in the UniGreen theme. rows = list of {"label", "items"} #}
+{% macro hbars(rows, unit="items") %}
+  {% set top = [rows | map(attribute="items") | max if rows else 0, 1] | max %}
+  <ul class="hbars">
+  {% for r in rows %}
+    <li>
+      <span class="hbar-label">{{ r.label }}</span>
+      <span class="hbar-track"><span class="hbar-fill" style="width: {{ (r["items"] / top * 100) | round(1) }}%"></span></span>
+      <span class="hbar-value">{{ r["items"] }} {{ unit }}</span>
+    </li>
+  {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% macro columns(rows) %}
+  {% set top = [rows | map(attribute="items") | max if rows else 0, 1] | max %}
+  <div class="cols-chart" role="img" aria-label="{% for r in rows %}{{ r.label }}: {{ r['items'] }} items{{ ', ' if not loop.last }}{% endfor %}">
+  {% for r in rows %}
+    <div class="col">
+      <span class="col-value">{{ r["items"] }}</span>
+      <span class="col-bar" style="height: {{ (r["items"] / top * 100) | round(1) }}%"></span>
+      <span class="col-label">{{ r.label }}</span>
+    </div>
+  {% endfor %}
+  </div>
+{% endmacro %}
