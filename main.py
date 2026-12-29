@@ -27,7 +27,6 @@ app.include_router(recycling.router)   # Log Bottles, Points History, Guide, Ver
 app.include_router(bins.router)        # Report Bin, Manage Bins, Bin Reports (Fizza)
 app.include_router(rewards.router)     # Rewards, Coupons, Confirm Coupons, Leaderboard (Charisma)
 app.include_router(admin.router)
-
 # --- Public pages ---
 
 @app.get("/", response_class=HTMLResponse)
