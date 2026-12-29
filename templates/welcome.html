@@ -9,14 +9,14 @@
 {% include "_intro.html" %}
 
   <header class="w-nav">
-    <a href="/" class="logo"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
+    <a href="/?intro=1" class="logo" title="Play the UniGreen intro"><img src="/static/img/leaf.png" alt="" class="logo-leaf">UniGreen</a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#rewards">Rewards</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#green-office">Green Office</a>
     </nav>
-    <a href="/login" class="btn-cream">Log in</a>
+    {% if user %}<a href="/dashboard" class="btn-cream">My dashboard</a>{% else %}<a href="/login" class="btn-cream">Log in</a>{% endif %}
   </header>
 
   <section class="w-hero">

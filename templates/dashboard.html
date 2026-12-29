@@ -7,7 +7,7 @@
     <p class="hello">Welcome back,</p>
     <h1 class="dash-name">{{ user.full_name.split(" ")[0] }} 👋</h1>
   </div>
-  <span class="avatar" title="{{ user.full_name }}">{{ user.full_name[0] }}</span>
+  {% include "_account_menu.html" %}
 </header>
 
 {% if user.role.value == "admin" %}

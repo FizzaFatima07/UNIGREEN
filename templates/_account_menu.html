@@ -1,0 +1,32 @@
+{# Avatar button: opens a small box with Cancel and Log out #}
+<button type="button" class="avatar avatar-btn" id="account-open" aria-haspopup="dialog" aria-controls="account-dialog" title="{{ user.full_name }}">{{ user.full_name[0] }}</button>
+
+<dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+  <div class="account-head">
+    <span class="avatar" aria-hidden="true">{{ user.full_name[0] }}</span>
+    <div>
+      <p id="account-title" class="account-name">{{ user.full_name }}</p>
+      <p class="account-email">{{ user.email }}</p>
+      <span class="badge">{{ user.role.value }}{% if user.department %} · {{ user.department }}{% endif %}</span>
+    </div>
+  </div>
+  <p class="account-ask">Do you want to log out?</p>
+  <div class="account-actions">
+    <button type="button" class="btn btn-secondary" id="account-cancel">Cancel</button>
+    <a href="/logout" class="btn btn-primary">Log out</a>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var dlg = document.getElementById("account-dialog");
+    var openBtn = document.getElementById("account-open");
+    if (!dlg || !dlg.showModal) return;              // very old browser: the sidebar Log out still works
+    openBtn.addEventListener("click", function () { dlg.showModal(); });
+    document.getElementById("account-cancel").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) {     // click outside the box = Cancel
+      if (e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener("close", function () { openBtn.focus(); });
+  })();
+</script>

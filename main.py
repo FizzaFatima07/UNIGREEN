@@ -33,8 +33,9 @@ app.include_router(reports.router)     # Waste Report
 
 @app.get("/", response_class=HTMLResponse)
 def welcome(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)     # logged in? show "My dashboard" instead of "Log in"
     return templates.TemplateResponse(request, "welcome.html",
-                                      {"title": "UniGreen", **rewards.welcome_data(db)})
+                                      {"title": "UniGreen", "user": user, **rewards.welcome_data(db)})
 
 
 # --- Signup ---
