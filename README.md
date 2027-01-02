@@ -25,6 +25,20 @@ Students log their recycling with a photo, the Green Office verifies it, and stu
    Open http://127.0.0.1:8000. Sample logins use the password `password123`
    (admin: `ali.raza@uet.edu.pk`, student: `charisma.angel@student.uet.edu.pk`).
 
+## Put it online (Railway)
+
+The project is ready for [Railway](https://railway.com): `railway.json` tells it how to start, and `seed.py` creates the tables and sample data the first time (it never wipes existing data).
+
+1. Sign in to Railway with GitHub. **New Project → Deploy from GitHub repo** → choose this repo.
+2. In the same project: **+ New → Database → MySQL**.
+3. Open the web service → **Variables** and add:
+   - `DATABASE_URL` = `${{MySQL.MYSQL_URL}}`
+   - `SECRET_KEY` = any long random text
+4. Web service → **Settings → Networking → Generate Domain**. That's your public link.
+5. (Optional) To keep uploaded photos after a redeploy, add a **Volume** to the web service mounted at `/app/static/uploads`.
+
+Every push to `main` redeploys the site automatically.
+
 ## Debug it (VS Code)
 
 The debugger settings are in `.vscode/launch.json`, so they come with `git pull`.

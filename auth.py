@@ -1,8 +1,11 @@
+import os
+
 import bcrypt
 from datetime import datetime, timedelta, timezone
 from jose import jwt, JWTError
 
-SECRET_KEY = "unigreen-dev-secret-change-this-in-production"
+# On the live site, set SECRET_KEY in the hosting settings (never in GitHub)
+SECRET_KEY = os.getenv("SECRET_KEY", "unigreen-dev-secret-change-this-in-production")
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 24
 
