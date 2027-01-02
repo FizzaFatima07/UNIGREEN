@@ -7,7 +7,10 @@ is never wiped.
 
     python seed.py
 """
+import os
 import re
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # run from the project folder
 
 from sqlalchemy import inspect
 
@@ -25,14 +28,15 @@ def statements(sql):
 
 
 def main():
+    with open("unigreen_mysql.sql", encoding="utf-8") as f:
+        sql = f.read()
+
+    if engine.dialect.name != "mysql":
+        seed_sqlite(sql)
+        return
     if inspect(engine).has_table("users"):
         print("seed.py: tables already exist, nothing to do.")
         return
-    if engine.dialect.name != "mysql":
-        print("seed.py: not MySQL, skipping (the app creates empty tables itself).")
-        return
-    with open("unigreen_mysql.sql", encoding="utf-8") as f:
-        sql = f.read()
     count = 0
     # A raw cursor sends each statement exactly as written, so text like
     # "10% off" isn't mistaken for a placeholder.
@@ -49,6 +53,31 @@ def main():
     finally:
         conn.close()
     print(f"seed.py: database created with sample data ({count} statements).")
+
+
+def seed_sqlite(sql):
+    """No MySQL (e.g. a free host): make the tables from models.py and load the
+    same sample rows, only if the users table is still empty."""
+    import models  # noqa: F401  (registers the tables)
+    from database import Base
+
+    Base.metadata.create_all(bind=engine)
+    conn = engine.raw_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM users")
+        if cur.fetchone()[0]:
+            print("seed.py: SQLite already has data, nothing to do.")
+            return
+        count = 0
+        for stmt in statements(sql):
+            if stmt.upper().startswith("INSERT"):
+                cur.execute(stmt)
+                count += 1
+        conn.commit()
+        print(f"seed.py: SQLite database filled with sample data ({count} inserts).")
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":

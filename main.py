@@ -4,6 +4,10 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 import os
 
+# Work from this project folder, so templates/, static/ and the SQLite file are
+# found even when a host starts the app from another folder (e.g. PythonAnywhere).
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 from database import Base, engine, get_db
 from models import User, UserRole
 from auth import (

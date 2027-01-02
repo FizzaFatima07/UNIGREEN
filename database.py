@@ -7,7 +7,8 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 # "postgresql://user:password@localhost/unigreen"
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./unigreen.db")
+# No DATABASE_URL (or an empty one) = a local SQLite file, so the site still runs.
+DATABASE_URL = (os.getenv("DATABASE_URL") or "").strip() or "sqlite:///./unigreen.db"
 # Hosting sites (like Railway) give "mysql://...". SQLAlchemy needs to know the driver.
 if DATABASE_URL.startswith("mysql://"):
     DATABASE_URL = "mysql+pymysql://" + DATABASE_URL[len("mysql://"):]

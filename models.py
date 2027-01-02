@@ -4,6 +4,7 @@ The column names and allowed values match unigreen_mysql.sql exactly.
 """
 import enum
 
+from sqlalchemy import text
 from sqlalchemy import (
     Boolean, Column, Date, DateTime, Enum, ForeignKey, Integer, Numeric, String, Text,
 )
@@ -110,7 +111,7 @@ class Reward(Base):
     cafe_name = Column(String(100), nullable=False)
     points_cost = Column(Integer, nullable=False)
     stock = Column(Integer, nullable=False, default=0)
-    is_active = Column(Boolean, nullable=False, default=True)
+    is_active = Column(Boolean, nullable=False, default=True, server_default=text("1"))
 
 
 class Redemption(Base):
