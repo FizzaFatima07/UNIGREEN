@@ -7,7 +7,10 @@ is never wiped.
 
     python seed.py
 """
+import os
 import re
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # run from the project folder
 
 from sqlalchemy import inspect
 
